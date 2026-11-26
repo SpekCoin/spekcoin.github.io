@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; object-src 'none'; base-uri 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Explainer drafts: fact sheet · Spek</title>
+    <meta name="description" content="Every claim the Spek explainer drafts make, written once with its white paper section.">
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/_astro/Base.Baff8jkI.css">
+<link rel="stylesheet" href="/_astro/Explainer.C70Hk4QA.css"></head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="wordmark" href="/" aria-label="Spek, home"><img class="wordmark-logo" src="/spek-logo.png" width="44" height="48" alt="">Spek</a>
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li>
+                <a href="/how-it-works/" aria-current="page">How it works</a>
+              </li><li>
+                <a href="/stewardship/">Stewardship</a>
+              </li><li>
+                <a href="/security/">Security</a>
+              </li><li>
+                <a href="/social/">Social</a>
+              </li>
+          </ul>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button" hidden>Theme</button>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      
+  <p class="breadcrumb"><a href="/how-it-works/">How it works</a> · <a href="/how-it-works/explainers/">Explainer drafts</a></p>
+  <aside class="callout callout-caveat explainer-draft" role="note">
+    <p class="callout-title">Draft for review</p>
+    <p>
+      These are storyboards for future animated explainers: each step lists the picture to draw, the caption to
+      show, the terms it introduces and the facts it cites. The white paper remains the description of the
+      protocol.
+    </p>
+  </aside>
+  <nav class="explainer-nav" aria-label="Explainer drafts">
+    <ul>
+      <li>
+          <a href="/how-it-works/explainers/">Overview</a>
+        </li><li>
+          <a href="/how-it-works/explainers/start-here/">Start here</a>
+        </li><li>
+          <a href="/how-it-works/explainers/time-scales/">Tour: by time scale</a>
+        </li><li>
+          <a href="/how-it-works/explainers/characters/">Tour: pick a character</a>
+        </li><li>
+          <a href="/how-it-works/explainers/one-slot/">Deep dive: one slot</a>
+        </li><li>
+          <a href="/how-it-works/explainers/launch-phase/">Deep dive: the launch phase</a>
+        </li><li>
+          <a href="/how-it-works/explainers/terms/">Term ladder</a>
+        </li><li>
+          <a href="/how-it-works/explainers/facts/" aria-current="page">Fact sheet</a>
+        </li>
+    </ul>
+  </nav>
+  <article class="document explainer">
+    <h1 id="fact-sheet">Fact sheet</h1>
+<p>Every explainer page quotes these facts and nothing else. Each fact has an ID that the pages cite under
+“Facts”, so coverage can be counted and a claim can be traced. The source column is the
+<a href="/whitepaper/">white paper</a> section, or, for catchup, the node’s design notes. If the protocol changes, the
+fact changes here first, then every page that cites it.</p>
+<p>Wording rules for every page: a slot is <em>settled</em>, a transaction is <em>confirmed</em>; the open launch is “the open
+launch”, the 45 days are “the launch phase”; a miner draws, it never holds a seat.</p>
+<h2 id="coins-keys-and-rewards">Coins, keys and rewards</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fact</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-numbers="exempt">F70</span></td>
+<td>Coins sit at addresses as separate outputs, each created by a transaction and spent whole by a later one. A transaction is valid only with a signature from the key that controls the outputs it spends.</td>
+<td>§9.1</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F71</span></td>
+<td>Each block’s miner claims the block reward plus the fees of the transactions it includes, never more. That payment is the reason to make blocks.</td>
+<td>§9.4, §10</td>
+</tr>
+</tbody>
+</table>
+<h2 id="time-and-slots">Time and slots</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fact</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-numbers="exempt">F1</span></td>
+<td>Time is cut into 30-second slots counted from the genesis timestamp. Every slot gets exactly one block. The slot number <em>is</em> the block height.</td>
+<td>§1, §3.1</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F2</span></td>
+<td>A block’s time is derived from its height (<code>genesis + 30 × height</code>). The header has no timestamp field, so nobody can fake a block’s time.</td>
+<td>§3.1</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F3</span></td>
+<td>A slot is <em>unsettled</em> while it is being mined and <em>settled</em> once it closes. Settled describes slots only; a transaction is <em>confirmed</em>.</td>
+<td>§1.2</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F4</span></td>
+<td>Each slot has two phases: 0–6 s only headers travel and get ranked; 6–30 s nodes fetch the full blocks of the top 3 candidates and validate the best one.</td>
+<td>§3.2</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F5</span></td>
+<td>Nodes take time from Roughtime, an authenticated time service, needing agreement from at least 3 independent operators. One answer can never move a node’s clock more than 5 s. A node that never got verified time does not mine.</td>
+<td>§3.3</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F6</span></td>
+<td>Bigger groupings: an epoch is 1,440 slots (12 h); a segment is 8,640 slots (3 days); a horizon is 1,024 segments (about 8.4 years).</td>
+<td>§1.2, §3.1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-draw-and-the-score">The draw and the score</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fact</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-numbers="exempt">F7</span></td>
+<td>Each eligible stake address gets one draw per slot. A draw is one hash of four things: the epoch’s beacon, the height, the miner’s public key, and its draw secret for that height.</td>
+<td>§1.1, §4.3</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F8</span></td>
+<td>The score is how far that hash lies from the middle of the 256-bit hash space (the middle is called <code>M</code> = 2^255). Further from the middle is better. Highest score whose full block is valid wins.</td>
+<td>§4.3</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F9</span></td>
+<td>Odds are simple: a party holding N of all the draws in play wins N/(all draws) of the slots, on average.</td>
+<td>§1, §7.3</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F10</span></td>
+<td>A draw costs one hash. There is no race, no nonce to search, no power bill. Signing a header takes 25–40 ms once per slot.</td>
+<td>§2</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F67</span></td>
+<td>Why “highest score” is a sound rule: a uniform hash gives a uniform score, so each party’s odds depend only on how many draws it holds. Ranking the raw hash would give the same odds; measuring from the middle is a convention that fixes the edge cases.</td>
+<td>§4.3</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F11</span></td>
+<td>Tie rule: highest score, then lowest public key, then lowest merkle root. A real tie is about 2^-255 likely.</td>
+<td>§4.3</td>
+</tr>
+</tbody>
+</table>
+<h2 id="secrets-and-no-retries">Secrets and no retries</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fact</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-numbers="exempt">F12</span></td>
+<td>A <em>draw secret</em> (<code>r_h</code>) is a value only the key owner can compute, exactly one per height. The header publishes it in its slot (wire field <code>slot_reveal</code>).</td>
+<td>§1.2, §4.1</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F13</span></td>
+<td>Draw secrets come from hash chains, one chain per 3-day segment, published backwards: publishing today’s value reveals nothing about tomorrow’s.</td>
+<td>§4.1</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F14</span></td>
+<td>A whole horizon of draw secrets (about 8.4 years) is locked in ahead of time by one 32-byte fingerprint, the <em>horizon root</em> <code>C</code>. The stake address is built from the key and <code>C</code>.</td>
+<td>§4.1, §7.1</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F15</span></td>
+<td>Because <code>C</code> was fixed before the beacon existed, and <code>C</code> allows exactly one draw secret per height, a miner cannot try again for a better score: there is nothing to try. A second valid draw secret would need a BLAKE3 collision.</td>
+<td>§4.1, §4.8</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F16</span></td>
+<td>The key sits inside the score hash and inside every leaf under <code>C</code>, so copying someone else’s draw secret gets you nothing.</td>
+<td>§4.3, §4.7</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F17</span></td>
+<td>The draw secret root (the random 32 bytes everything is derived from) is separate from the signing key, so breaking the signing key reveals no future draw secrets.</td>
+<td>§4.1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-beacon-and-the-election-seed">The beacon and the election seed</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fact</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-numbers="exempt">F18</span></td>
+<td>Every block mixes its winner’s draw secret into a running value, the <em>election seed</em>. Nothing else in the block can move it: not the signature, not the transactions.</td>
+<td>§4.4</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F19</span></td>
+<td>The <em>beacon</em> of an epoch is read from the election seed at the last block of the epoch before last, so everyone knows it 12 hours before the epoch starts, and nobody knew it before that block existed.</td>
+<td>§4.2</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F20</span></td>
+<td>Nobody can know who wins a slot until the winner’s header is published: only the key owner can compute its own score. A miner can compute its own scores 12 h ahead but cannot change them.</td>
+<td>§2.1, §4.2</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F21</span></td>
+<td>The one lever on the beacon is withholding a block at the end of the source epoch. Simulation puts the gain at 0.3–0.6% of the withholder’s own wins averaged over all epochs, with no compounding.</td>
+<td>§4.2</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F22</span></td>
+<td>Epochs 0 and 1 use a beacon from the genesis block, which depends on a Bitcoin block mined after the launch list was sealed.</td>
+<td>§4.2, §7.2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="eligibility-after-the-launch-phase">Eligibility after the launch phase</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fact</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-numbers="exempt">F23</span></td>
+<td>To take part, a stake address must hold one output worth at least a <em>stake unit</em>: 80% of the block reward (40 coins while the reward is 50), never below 0.1 coin. Several small outputs do not add up.</td>
+<td>§7.1</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F24</span></td>
+<td>Nothing is locked and nothing is slashed. The coins stay ordinary coins. Spending them ends eligibility from the next block.</td>
+<td>§1, §7.1</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F25</span></td>
+<td>New stake only counts after about 24–36 hours (it must exist below the <em>stake cutoff</em>, one epoch before the beacon height). So nobody can move coins into a key after seeing the beacon.</td>
+<td>§7.1</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F26</span></td>
+<td>A winner’s reward pays its next horizon’s stake address first, so winning funds renewal. A miner that never wins renews by an ordinary transaction.</td>
+<td>§7.1</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F27</span></td>
+<td>Block production follows held coins: someone holding X coins can fund X / requirement draws. Matching the honest network costs roughly the capital the honest network holds. There is no yield beyond the block reward.</td>
+<td>§7.1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="launch-phase">Launch phase</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fact</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-numbers="exempt">F28</span></td>
+<td>For the first 45 days nobody holds coins, so eligibility is bought with computation instead: a RandomX <em>ticket</em>, one per key per 3-day round, 15 rounds.</td>
+<td>§7.2</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F29</span></td>
+<td>A ticket costs roughly one desktop-day of CPU (a 2018-era 8-core desktop finds about 3 per round). It lets one key draw for one round, never buys a block, so the chain is not proof of work even then.</td>
+<td>§7.2, §7.3</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F30</span></td>
+<td>A ticket counts only once its <em>ticket record</em> lands on chain (in a coinbase, at most 16 per block), and before the stake cutoff of the epoch it is used in: committed before the beacon it competes against.</td>
+<td>§7.2</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F31</span></td>
+<td>Spek’s RandomX uses its own parameters, so hardware rented from other RandomX chains does not point at it.</td>
+<td>§7.2</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F32</span></td>
+<td>Open launch, step 1: the search opens at a pre-announced Bitcoin block, so no ticket can exist before it.</td>
+<td>§7.2</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F33</span></td>
+<td>Open launch, steps 2–3: anyone searches and submits; the channel checks and lists every valid entry publicly. After the deadline the organiser publishes the sealed list and a digest; independent witnesses record the digest before a named later Bitcoin block is mined.</td>
+<td>§7.2</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F34</span></td>
+<td>Open launch, steps 4–5: genesis takes up to 1,970 records, one per key, lowest ticket hash first. The launch nonce comes from the launch key, the seal digest and that later Bitcoin block, so nobody, the organiser included, could pick the launch beacons. Anyone can recompute the genesis.</td>
+<td>§7.2</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F68</span></td>
+<td>At the seal the organiser also names the height of a Bitcoin block six blocks past the Bitcoin tip, and sets the genesis time 6 hours after the deadline.</td>
+<td>§7.2</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F69</span></td>
+<td>A Bitcoin miner who finds the block at that height could hold it back. That only delays the anchor until another miner finds a block at that height, which the 6-hour gap absorbs, and it gives up a whole Bitcoin block reward to replace one unpredictable value with another.</td>
+<td>Reasoning from §7.2 step 3</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F35</span></td>
+<td>The first 36 hours (epochs 0–2) count only the records in genesis.</td>
+<td>§7.2</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F36</span></td>
+<td>Ticket holders must fund a stake output before the first epoch after the launch phase (the node warns 7 days ahead). After that, coins, not tickets.</td>
+<td>§7.2</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F37</span></td>
+<td>The genesis allocation is disclosed: founders 5% vesting over five years, stewardship fund 1.67% over twenty; vesting is enforced by consensus. Supply cap 450,000,000 coins; reward 50, halving about every 4 years.</td>
+<td>Abstract, §10</td>
+</tr>
+</tbody>
+</table>
+<h2 id="checking-a-block">Checking a block</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fact</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-numbers="exempt">F38</span></td>
+<td>Every signature is SQIsign, a compact post-quantum scheme (200-byte signature, 83-byte key); every hash is BLAKE3. A header is a fixed 743 bytes.</td>
+<td>§8.1, §8.3</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F39</span></td>
+<td>SQIsign is not a NIST standard (a Round 3 candidate). The code has been built and reviewed only with AI models; no independent human audit before launch.</td>
+<td>Disclosures, §17</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F40</span></td>
+<td>A received header is checked cheapest first, six stages, stopping at the first failure: (1) sender and shape, (2) cheap claims: could its claimed score even make the top five?, (3) room to verify, (4) signature and draw-secret walk, (5) slot and parent, (6) election seed follows and the stake address holds an eligible output.</td>
+<td>§4.3</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F41</span></td>
+<td>Checking a header costs one signature check (2.7–5.0 ms) plus a walk of at most 8,651 hashes (about 1–3 ms). Junk is dropped before any expensive work.</td>
+<td>§2, §4.3</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F42</span></td>
+<td>Block bodies are only pulled, never pushed, and only for the top 3. Rank 1 is asked from up to 3 peers at once. Ranks 4 and 5 are spares.</td>
+<td>§3.2, §11.2</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F43</span></td>
+<td>Compact blocks: the sender sends short transaction ids; the receiver rebuilds the block from transactions it already has and must arrive at the header’s merkle root; any failure falls back to the full block.</td>
+<td>§11.2</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F44</span></td>
+<td>The current slot’s best-candidate validation has a reserved lane ahead of every other kind of work, so catch-up, download or a transaction flood cannot delay it.</td>
+<td>§11.2</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F45</span></td>
+<td>At the slot boundary each node commits the highest-ranked candidate whose full block is in hand and valid. If none, every node builds the same <em>null block</em> (no transactions, score 0), with nothing sent over the network.</td>
+<td>§5</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F46</span></td>
+<td>A null block always loses to any real block for the same height, so a late real winner replaces it by a short reorganisation, no penalty.</td>
+<td>§5</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F47</span></td>
+<td>Equivocation: a miner signing two different headers for one slot loses that slot on every node, and a short proof is passed around.</td>
+<td>§4.6</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F66</span></td>
+<td>Objective invalidity (bad signature, draw secret outside its horizon, bad ticket record) is a strike against the peer that delivered it; five header strikes inside 18 hours ban the address. Drops an honest peer can cause are never strikes.</td>
+<td>§11.3</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F48</span></td>
+<td>A miner skips a slot if its own chain is not at the previous slot, and checks its own eligibility first with the same rule everyone else uses.</td>
+<td>§4.5</td>
+</tr>
+</tbody>
+</table>
+<h2 id="forks-catchup-and-download">Forks, catchup and download</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fact</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-numbers="exempt">F49</span></td>
+<td>Chain weight sums each block’s <em>work</em>: the logarithm of how close its score came to the maximum (null = 0). Nodes follow the heaviest valid chain. Integers only, so every node gets the same number.</td>
+<td>§6.1</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F50</span></td>
+<td>Why the logarithm: with raw scores one forced null would count as much as many ordinary slots; with work, forcing nulls only pays for an attacker above about 0.44 of the draws.</td>
+<td>§6.1</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F51</span></td>
+<td>Near the tip, a competing branch that forks within 4 blocks (the <em>fork window</em>) is compared once each side has 2 blocks above the fork; the heavier wins. Rollback on this path is at most 5 blocks, tested on a copy of the ledger first.</td>
+<td>§6.2</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F52</span></td>
+<td><em>Catchup</em>: a node 2–5 blocks behind fetches the newest block from a peer and walks backwards to where its chain and the peer’s meet. It takes seconds.</td>
+<td>Node design notes, block lifecycle (catchup)</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F53</span></td>
+<td><em>Initial block download</em> (IBD): a node 6 or more blocks behind, or new, downloads headers in batches, checks signatures and horizons in parallel, then applies bodies one at a time with the same validation used at the tip. Every block is fully verified; there is no “assume valid” shortcut.</td>
+<td>§12.1; node source (<code>IBD_TRIGGER_BLOCKS_BEHIND</code>)</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F54</span></td>
+<td>Download starts only with at least 8 peers (1 if a built-in bootstrap node is connected), and nothing can lower that, so surrounding a node with fake peers cannot relax it.</td>
+<td>§12.1</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F55</span></td>
+<td>Mining never pauses for a download. Otherwise an attacker could advertise a fake heavy chain to halt honest block production.</td>
+<td>§12.2</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F56</span></td>
+<td>Before switching to a chain that forks below its tip, a node counts a block’s work only if that block’s stake existed at the fork point. A fabricated chain cannot force a synced node to unwind.</td>
+<td>§12.1</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F57</span></td>
+<td>Each candidate chain reads its own beacons from its own headers; a header whose beacon cannot be read yet is held aside, never scored with a guess.</td>
+<td>§6.1</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F58</span></td>
+<td><em>Restoration pin</em>: a running node never reorganises below a point that trails its tip by 33–67 hours.</td>
+<td>§6.2, §6.3</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F59</span></td>
+<td><em>Checkpoints</em>: a node with no history trusts block hashes compiled into its release, extended by <em>pin files</em> signed by a threshold of checkpoint signers. This is permanent weak subjectivity.</td>
+<td>§12.3</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F60</span></td>
+<td><em>Nothing at stake</em>: signing costs nothing and nothing is slashed, so a key that held stake at a fork point can sign an old branch later, even after selling. Only pins and checkpoints bound it.</td>
+<td>§12.3, §17</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F61</span></td>
+<td>A network split longer than the pin lag (33–67 h) needs operators to rejoin; there is no automatic rejoin.</td>
+<td>§15, §17</td>
+</tr>
+</tbody>
+</table>
+<h2 id="safety-in-numbers">Safety in numbers</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fact</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-numbers="exempt">F62</span></td>
+<td>Confirmations needed for under one reversible slot per century: 59 (30 min) against an attacker with 20% of the draws, 223 (1.9 h) against one third, 679 (5.7 h) against 40%.</td>
+<td>§6.3, App. B</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F63</span></td>
+<td>Designed to be safe below 0.38 of the draws; confirmation guidance sized for one third. Not claimed: fast finality, safety above half, security once only fees pay.</td>
+<td>§2.1</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F64</span></td>
+<td>Withholding the best five headers of a slot forces a null; an attacker with share p does this to about p^5 of slots and forfeits those rewards.</td>
+<td>§17</td>
+</tr>
+<tr>
+<td><span data-numbers="exempt">F65</span></td>
+<td>Not yet analysed: late-release and selfish strategies, fee-only security, the economics of one operator holding many draws.</td>
+<td>§17</td>
+</tr>
+</tbody>
+</table>
+
+  </article>
+
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p><em>Designed by the founders, implemented, tested and reviewed entirely by Claude Code.</em></p>
+        <p>The code has been reviewed only by AI models (Claude). No independent human audit has taken place. Anthropic, the maker of Claude, is not a partner in this project. <a href="/disclosures/">Disclosures</a></p>
+        <nav aria-label="Social media">
+          <ul class="footer-social">
+            <li><a href="https://x.com/SpekCoin" rel="me noopener">X (@SpekCoin)</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; object-src 'none'; base-uri 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Explainer drafts: tour by time scale · Spek</title>
+    <meta name="description" content="Spek explained on one zoomable timeline: what happens every 30 seconds, every 12 hours, every 3 days, and over years.">
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/_astro/Base.Baff8jkI.css">
+<link rel="stylesheet" href="/_astro/Explainer.C70Hk4QA.css"></head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="wordmark" href="/" aria-label="Spek, home"><img class="wordmark-logo" src="/spek-logo.png" width="44" height="48" alt="">Spek</a>
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li>
+                <a href="/how-it-works/" aria-current="page">How it works</a>
+              </li><li>
+                <a href="/stewardship/">Stewardship</a>
+              </li><li>
+                <a href="/security/">Security</a>
+              </li><li>
+                <a href="/social/">Social</a>
+              </li>
+          </ul>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button" hidden>Theme</button>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      
+  <p class="breadcrumb"><a href="/how-it-works/">How it works</a> · <a href="/how-it-works/explainers/">Explainer drafts</a></p>
+  <aside class="callout callout-caveat explainer-draft" role="note">
+    <p class="callout-title">Draft for review</p>
+    <p>
+      These are storyboards for future animated explainers: each step lists the picture to draw, the caption to
+      show, the terms it introduces and the facts it cites. The white paper remains the description of the
+      protocol.
+    </p>
+  </aside>
+  <nav class="explainer-nav" aria-label="Explainer drafts">
+    <ul>
+      <li>
+          <a href="/how-it-works/explainers/">Overview</a>
+        </li><li>
+          <a href="/how-it-works/explainers/start-here/">Start here</a>
+        </li><li>
+          <a href="/how-it-works/explainers/time-scales/" aria-current="page">Tour: by time scale</a>
+        </li><li>
+          <a href="/how-it-works/explainers/characters/">Tour: pick a character</a>
+        </li><li>
+          <a href="/how-it-works/explainers/one-slot/">Deep dive: one slot</a>
+        </li><li>
+          <a href="/how-it-works/explainers/launch-phase/">Deep dive: the launch phase</a>
+        </li><li>
+          <a href="/how-it-works/explainers/terms/">Term ladder</a>
+        </li><li>
+          <a href="/how-it-works/explainers/facts/">Fact sheet</a>
+        </li>
+    </ul>
+  </nav>
+  <article class="document explainer">
+    <h1 id="tour-by-time-scale">Tour: by time scale</h1>
+<p><strong>Spine:</strong> one zoomable timeline. Start at 30 seconds and zoom out step by step (minutes, hours, days,
+weeks, years), naming at each scale the one thing Spek does there. Then zoom back in with more detail on
+each scale, and finally the exact numbers.</p>
+<p><strong>Audience promise:</strong> “Spek runs on a clock. Here is what happens every 30 seconds, every 12 hours, every
+3 days, and beyond.”</p>
+<p><strong>Builds on:</strong> <a href="/how-it-works/explainers/start-here/">Start here</a>. The timeline is the same picture in
+every step: a horizontal bar with a zoom marker. Each step zooms out (or in) and lights up one band.</p>
+<h2 id="high-pass-one-timeline-zooming-out">High pass: one timeline, zooming out</h2>
+<h3 id="c-h1-30-seconds-one-block-recap"><span data-numbers="exempt">C-H1</span>. 30 seconds: one block (recap)</h3>
+<ul>
+<li><strong>Picture:</strong> the bar at its closest zoom: one 30-second wedge, one block below it, the funnel from Start
+here beside it.</li>
+<li><strong>Caption:</strong> Every 30-second slot gets exactly one block. Each miner with enough stake gets one draw; the
+highest score whose block is valid wins, and if none is valid every node builds the same null block. Any
+rule over independent draws like these gives each miner wins in proportion to the draws it holds;
+measuring from the middle is only the convention.</li>
+<li><strong>New terms:</strong> none (recap of Start here).</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F1, F7, F9, F45, F67</span>.</li>
+</ul>
+<h3 id="c-h2-minutes-to-hours-a-payment-becomes-safe"><span data-numbers="exempt">C-H2</span>. Minutes to hours: a payment becomes safe</h3>
+<ul>
+<li><strong>Picture:</strong> zoom out to 2 hours: a payment’s block with blocks stacking above it, a gauge filling.</li>
+<li><strong>Caption:</strong> Each block on top is one more confirmation. About 30 minutes of them rules out an attacker
+holding a fifth of all draws; about 2 hours rules out one holding a third, even an attacker that picks
+its moment in hindsight.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F62</span>.</li>
+</ul>
+<h3 id="c-h3-12-hours-a-new-random-number"><span data-numbers="exempt">C-H3</span>. 12 hours: a new random number</h3>
+<ul>
+<li><strong>Picture:</strong> zoom out to a day: two 12-hour bands; above the second, a number appearing at the end of the
+band before last.</li>
+<li><strong>Caption:</strong> Every 12 hours a new random number takes over, and every score in those 12 hours is computed
+from it. It is read from a particular block, so nobody could know it until that block existed; from then
+on everyone knows it, 12 hours before it is used.</li>
+<li><strong>New terms:</strong> none (named “beacon” in the medium pass).</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F19, F20</span>.</li>
+</ul>
+<h3 id="c-h4-about-a-day-new-coins-start-to-count"><span data-numbers="exempt">C-H4</span>. About a day: new coins start to count</h3>
+<ul>
+<li><strong>Picture:</strong> a coin stack arriving at an address with an hourglass reading “24–36 h”; beside it the same
+coins leaving at any moment with no hourglass.</li>
+<li><strong>Caption:</strong> Coins moved to a miner’s address start counting toward its draw only after a day to a day
+and a half. This rule decides when coins <em>start to count</em>; it never stops anyone spending. Its purpose:
+nobody can move coins in after seeing which addresses the new random number favours.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F24, F25</span>.</li>
+</ul>
+<h3 id="c-h5-45-days-the-launch-phase"><span data-numbers="exempt">C-H5</span>. 45 days: the launch phase</h3>
+<ul>
+<li><strong>Picture:</strong> zoom out to two months; the first 45 days shaded and labelled.</li>
+<li><strong>Caption:</strong> For the first 45 days, the <strong>launch phase</strong>, nobody holds coins yet, so a draw is earned
+differently: by a <strong>ticket</strong>, about a day of ordinary computer work, which lets one key draw for one
+3-day round. A ticket never buys a block, only the draw, so Spek is not proof of work even then.</li>
+<li><strong>New terms:</strong> launch phase, ticket.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F28, F29</span>.</li>
+</ul>
+<h3 id="c-h6-years-keys-rewards-supply"><span data-numbers="exempt">C-H6</span>. Years: keys, rewards, supply</h3>
+<ul>
+<li><strong>Picture:</strong> zoom out to a decade: a long 8.4-year band, halving markers every 4 years.</li>
+<li><strong>Caption:</strong> A miner prepares about 8.4 years of secret numbers at once, one per slot. The block reward
+(50 coins) halves about every four years, and the supply never passes 450 million coins.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F14, F37</span>.</li>
+</ul>
+<h3 id="c-h7-the-limits-on-the-same-timeline"><span data-numbers="exempt">C-H7</span>. The limits, on the same timeline</h3>
+<ul>
+<li><strong>Picture:</strong> the timeline with two marks: a line 33–67 hours behind the newest block, and a box of
+checkpoints at the far left.</li>
+<li><strong>Caption:</strong> Old keys can sign an old version of the chain at no cost (nothing at stake). A running node
+never rewrites more than 33–67 hours back; a brand-new node trusts the checkpoints shipped with its
+software. SQIsign is not a NIST standard, the code has been reviewed only by AI models, and the design
+is meant for an attacker below 0.38 of all draws.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F39, F58, F59, F60, F63</span>.</li>
+</ul>
+<p><strong>High-pass recap card:</strong> 30 s a block; about 2 h for a payment safe against a third; 12 h per random
+number; about a day before new coins count; 45 days of tickets at the start; 8.4 years of prepared
+secrets; 4 years per halving; 33–67 h the furthest a running node rewrites.</p>
+<h2 id="medium-pass-what-each-scale-is-for">Medium pass: what each scale is for</h2>
+<h3 id="c-m1-30-seconds-the-ranking"><span data-numbers="exempt">C-M1</span>. 30 seconds: the ranking</h3>
+<ul>
+<li><strong>Picture:</strong> the 30-second wedge with a podium: five places, bodies fetched for places 1–3.</li>
+<li><strong>Caption:</strong> Each node sorts the headers it hears by score, its <strong>ranking</strong>, and keeps the best five. It
+fetches bodies only for the <strong>top three</strong>: the best one from up to three peers at once, the next two as
+backups.</li>
+<li><strong>New terms:</strong> ranking / top three.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F42</span>.</li>
+</ul>
+<h3 id="c-m2-30-seconds-the-boundary"><span data-numbers="exempt">C-M2</span>. 30 seconds: the boundary</h3>
+<ul>
+<li><strong>Picture:</strong> the boundary at 30 s; the node walks the podium from place 1 down to the first body that is
+in hand and valid.</li>
+<li><strong>Caption:</strong> At the boundary each node adds to its chain the highest-ranked block that it holds and that
+is valid, or the null block if there is none. Any real block outranks a null for the same slot, so a
+late winner replaces it and every node ends on the same block.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F45, F46</span>.</li>
+</ul>
+<h3 id="c-m3-30-seconds-checking-a-header"><span data-numbers="exempt">C-M3</span>. 30 seconds: checking a header</h3>
+<ul>
+<li><strong>Picture:</strong> a header passing six gates; most junk stopped at the first two.</li>
+<li><strong>Caption:</strong> Each header is checked cheapest first: its size, whether its score could even make the top
+five, room to check it, then the signature and the secret number, then the slot and the previous block,
+then the stake. The cheap gates take microseconds; a header that passes them costs one signature check,
+a few milliseconds.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F38, F40, F41</span>.</li>
+</ul>
+<h3 id="c-m4-12-hours-the-beacon-and-the-epoch"><span data-numbers="exempt">C-M4</span>. 12 hours: the beacon and the epoch</h3>
+<ul>
+<li><strong>Picture:</strong> three 12-hour bands: the one being scored, the one in between, and the one whose last block
+supplies the number.</li>
+<li><strong>Caption:</strong> The random number is the <strong>beacon</strong>, and its 12-hour period (1,440 slots) is an <strong>epoch</strong>.
+An epoch’s beacon is read from the last block of the epoch before last, so there is always one full
+epoch between the block it comes from and the first slot that uses it.</li>
+<li><strong>New terms:</strong> beacon, epoch.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F6, F19</span>.</li>
+</ul>
+<h3 id="c-m5-years-ahead-draw-secrets"><span data-numbers="exempt">C-M5</span>. Years ahead: draw secrets</h3>
+<ul>
+<li><strong>Picture:</strong> a ribbon of sealed envelopes, one per slot, stretching years ahead.</li>
+<li><strong>Caption:</strong> Besides the beacon, each draw hashes a secret number the miner holds for that one slot, its
+<strong>draw secret</strong>. Only the miner can compute it, and the miner shows it only in that slot’s header.</li>
+<li><strong>New terms:</strong> draw secret.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F7, F12</span>.</li>
+</ul>
+<h3 id="c-m6-years-ahead-the-horizon-root"><span data-numbers="exempt">C-M6</span>. Years ahead: the horizon root</h3>
+<ul>
+<li><strong>Picture:</strong> the ribbon of envelopes ending in one wax seal stamped with a fingerprint.</li>
+<li><strong>Caption:</strong> About 8.4 years of draw secrets, a <strong>horizon</strong>, are fixed all at once, and one 32-byte
+fingerprint, the <strong>horizon root</strong>, pins them down: it allows exactly one draw secret per slot.</li>
+<li><strong>New terms:</strong> horizon / horizon root.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F14</span>.</li>
+</ul>
+<h3 id="c-m7-12-hours-where-the-beacon-comes-from"><span data-numbers="exempt">C-M7</span>. 12 hours: where the beacon comes from</h3>
+<ul>
+<li><strong>Picture:</strong> each block adding its winner’s draw secret to a running value along the chain; the value at
+the end of one band is the beacon two bands later.</li>
+<li><strong>Caption:</strong> Every block mixes its winner’s draw secret into a running value, the <strong>election seed</strong>, and
+each beacon is read from it. Nothing else in a block, not its signature and not its transactions, can
+change the election seed.</li>
+<li><strong>New terms:</strong> election seed.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F18, F19</span>.</li>
+</ul>
+<h3 id="c-m8-why-the-two-clocks-never-meet"><span data-numbers="exempt">C-M8</span>. Why the two clocks never meet</h3>
+<ul>
+<li><strong>Picture:</strong> the envelopes (sealed years ago) and the beacon (fixed 12 h ago) on the timeline; the outcome
+unknown until the envelope opens in its slot.</li>
+<li><strong>Caption:</strong> The draw secrets were fixed years before; the beacon at least 12 hours before; each draw secret is shown
+only in its own slot. So a miner cannot retry for a better score, and nobody knows a winner until the
+winner’s header appears. The one lever left is holding back a block at the end of the epoch a beacon is
+read from, worth 0.3–0.6% more of the withholder’s own wins.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F15, F20, F21</span>.</li>
+</ul>
+<h3 id="c-m9-a-day-coins-come-in-pieces"><span data-numbers="exempt">C-M9</span>. A day: coins come in pieces</h3>
+<ul>
+<li><strong>Picture:</strong> an address holding three separate coin stacks of different sizes, each tagged with the
+payment that created it.</li>
+<li><strong>Caption:</strong> Coins at an address are not one balance: each payment received is a separate piece, an
+<strong>output</strong>, and an output is always spent whole.</li>
+<li><strong>New terms:</strong> output.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F70</span>.</li>
+</ul>
+<h3 id="c-m10-a-day-the-stake-address"><span data-numbers="exempt">C-M10</span>. A day: the stake address</h3>
+<ul>
+<li><strong>Picture:</strong> an address box built from a key and the wax seal, holding one stack labelled 40; two small
+stacks beside it greyed out.</li>
+<li><strong>Caption:</strong> The address a miner draws from is its <strong>stake address</strong>, built from its key and its horizon
+root. Exactly one output there counts, the <strong>stake output</strong>, and it must be worth at least a <strong>stake
+unit</strong>: 40 coins today. Several small outputs do not add up.</li>
+<li><strong>New terms:</strong> stake address / stake output / stake unit.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F23</span>.</li>
+</ul>
+<h3 id="c-m11-a-day-the-stake-cutoff"><span data-numbers="exempt">C-M11</span>. A day: the stake cutoff</h3>
+<ul>
+<li><strong>Picture:</strong> a coin stack landing on the timeline, then a cutoff line, then the beacon block, then the
+epoch it scores.</li>
+<li><strong>Caption:</strong> A stake output counts for an epoch only if it was created before that epoch’s <strong>stake
+cutoff</strong>, a full epoch before its beacon is read: 24–36 hours before the draws. Spending it still works
+at any time and ends its draws from the next block.</li>
+<li><strong>New terms:</strong> stake cutoff.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F24, F25</span>.</li>
+</ul>
+<h3 id="c-m12-3-days-segments-and-rounds"><span data-numbers="exempt">C-M12</span>. 3 days: segments and rounds</h3>
+<ul>
+<li><strong>Picture:</strong> the 3-day band: one chain of draw secrets per band, and in the launch phase one ticket round
+per band.</li>
+<li><strong>Caption:</strong> Each 3-day stretch (8,640 slots) is a <strong>segment</strong>. A miner’s draw secrets come in one hash
+chain per segment, published backwards, so today’s value reveals nothing about tomorrow’s. In the launch
+phase the same stretch is a ticket <strong>round</strong>: one ticket, one key, one round.</li>
+<li><strong>New terms:</strong> segment / round.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F13, F28</span>.</li>
+</ul>
+<h3 id="c-m13-3-days-a-ticket-has-to-be-written-down"><span data-numbers="exempt">C-M13</span>. 3 days: a ticket has to be written down</h3>
+<ul>
+<li><strong>Picture:</strong> a ticket’s note being written into a block, ahead of the beacon it will compete against.</li>
+<li><strong>Caption:</strong> A ticket counts only once its <strong>ticket record</strong> is written into a block, and only for epochs
+whose stake cutoff it came before: it is written down before the beacon it competes against exists.</li>
+<li><strong>New terms:</strong> ticket record.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F30</span>.</li>
+</ul>
+<h3 id="c-m14-before-day-1-the-open-launch"><span data-numbers="exempt">C-M14</span>. Before day 1: the open launch</h3>
+<ul>
+<li><strong>Picture:</strong> a stage before the timeline begins: Bitcoin block → search → public list → seal → first
+block.</li>
+<li><strong>Caption:</strong> The very first block, the <strong>genesis block</strong>, is filled by the <strong>open launch</strong>: the search
+opens at a Bitcoin block announced in advance, anyone submits tickets to a public list, the list is
+sealed and witnessed, and a Bitcoin block mined after the seal supplies the final random input. Its
+records alone count for the first 36 hours.</li>
+<li><strong>New terms:</strong> genesis block, open launch.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F32, F33, F34, F35</span>.</li>
+</ul>
+<h3 id="c-m15-2-minutes-forks-settle"><span data-numbers="exempt">C-M15</span>. 2 minutes: forks settle</h3>
+<ul>
+<li><strong>Picture:</strong> the tip of the chain splitting into two short branches, each block carrying a weight label.</li>
+<li><strong>Caption:</strong> When a fork appears, each block has a <strong>work</strong> value: a number computed from how close its
+score came to the maximum (not proof of work: nothing is spent computing it; a null counts zero). Nodes
+follow the chain with the most total work, its <strong>chain weight</strong>.</li>
+<li><strong>New terms:</strong> work / chain weight.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F49</span>.</li>
+</ul>
+<h3 id="c-m16-2-minutes-the-switch"><span data-numbers="exempt">C-M16</span>. 2 minutes: the switch</h3>
+<ul>
+<li><strong>Picture:</strong> the lighter branch fading as the node moves onto the heavier one.</li>
+<li><strong>Caption:</strong> Near the tip, once each side has two blocks, the lighter side is dropped. Switching from a
+node’s newest blocks to a heavier version is a <strong>reorganisation</strong>; near the tip it is at most five
+blocks, a couple of minutes, and it is tried on a copy of the record first.</li>
+<li><strong>New terms:</strong> reorganisation.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F51</span>.</li>
+</ul>
+<h3 id="c-m17-seconds-catching-up"><span data-numbers="exempt">C-M17</span>. Seconds: catching up</h3>
+<ul>
+<li><strong>Picture:</strong> a node two blocks behind fetching the newest block from a peer and walking back to the
+block they share.</li>
+<li><strong>Caption:</strong> A node 2–5 blocks behind does <strong>catchup</strong>: it fetches the newest block from a peer and walks
+backwards to where the two chains agree. It takes seconds.</li>
+<li><strong>New terms:</strong> catchup.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F52</span>.</li>
+</ul>
+<h3 id="c-m18-hours-to-days-downloading-the-chain"><span data-numbers="exempt">C-M18</span>. Hours to days: downloading the chain</h3>
+<ul>
+<li><strong>Picture:</strong> headers streaming in fast, then bodies applied one at a time with a check mark each.</li>
+<li><strong>Caption:</strong> A new node, or one 6 or more blocks behind, does an <strong>initial block download (IBD)</strong>:
+headers first, then every block checked in order with the same rules used live. Mining never pauses for
+either catchup or download.</li>
+<li><strong>New terms:</strong> IBD (initial block download).</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F53, F55</span>.</li>
+</ul>
+<h3 id="c-m19-33-to-67-hours-the-line-in-the-sand"><span data-numbers="exempt">C-M19</span>. 33 to 67 hours: the line in the sand</h3>
+<ul>
+<li><strong>Picture:</strong> a flag planted on the timeline 33–67 hours behind the tip, moving forward in steps.</li>
+<li><strong>Caption:</strong> A running node never rewrites its chain below its <strong>restoration pin</strong>, a point 33–67 hours
+back. That is what bounds old keys signing old history on a running node; a brand-new node relies on the
+checkpoints instead.</li>
+<li><strong>New terms:</strong> restoration pin.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F58, F59, F60</span>.</li>
+</ul>
+<h2 id="low-pass-the-exact-numbers-on-the-timeline">Low pass: the exact numbers on the timeline</h2>
+<h3 id="c-l1-the-slot-formula"><span data-numbers="exempt">C-L1</span>. The slot formula</h3>
+<ul>
+<li><strong>Picture:</strong> <code>current slot = ⌊(now − G) / 30⌋</code>, <code>settled tip = current slot − 1</code>, <code>timestamp(h) = G + 30h</code>.</li>
+<li><strong>Caption:</strong> The slot being mined is the height of a block that does not exist yet; the settled tip is
+the one before it. The header has no timestamp field, so timestamp tricks, median-time rules and
+tolerance windows do not exist.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F1, F2</span>.</li>
+</ul>
+<h3 id="c-l2-the-verified-clock"><span data-numbers="exempt">C-L2</span>. The verified clock</h3>
+<ul>
+<li><strong>Picture:</strong> Roughtime operators voting; one outlier crossed out; a step limiter at 5 s.</li>
+<li><strong>Caption:</strong> A node’s clock comes from <strong>Roughtime</strong>, a signed time service: at least 3 independent
+operators must agree, and one answer can never move the node’s clock by more than 5 s. A node that never
+got a <strong>verified clock</strong> does not mine.</li>
+<li><strong>New terms:</strong> verified clock / Roughtime.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F5</span>.</li>
+</ul>
+<h3 id="c-l3-epoch-arithmetic"><span data-numbers="exempt">C-L3</span>. Epoch arithmetic</h3>
+<ul>
+<li><strong>Picture:</strong> epochs e−3…e with the stake cutoff c, the beacon height b*, and the gap marked.</li>
+<li><strong>Caption:</strong> <code>beacon_height(e) = (e − 1)·1440 − 1</code>; <code>stake_cutoff = beacon_height − 1440</code>. Every height
+of epoch e sits at least 1,441 blocks above its beacon block.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F19, F25</span>.</li>
+</ul>
+<h3 id="c-l4-segment-arithmetic"><span data-numbers="exempt">C-L4</span>. Segment arithmetic</h3>
+<ul>
+<li><strong>Picture:</strong> one segment’s hash chain with the published value stepping up to the segment top.</li>
+<li><strong>Caption:</strong> Segment <code>g = ⌊h / 8,640⌋</code>, offset <code>o = h mod 8,640</code>, and <code>r_h = step^(8,640 − 1 − o)(s_g)</code>.
+A verifier steps <code>r_h</code> exactly <code>o + 1</code> times to the segment top, then climbs a 10-level tree to the
+horizon root, at most 8,651 hashes in all.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F13, F14, F41</span>.</li>
+</ul>
+<h3 id="c-l5-horizon-renewal"><span data-numbers="exempt">C-L5</span>. Horizon renewal</h3>
+<ul>
+<li><strong>Picture:</strong> two horizon bands overlapping, the second funded early.</li>
+<li><strong>Caption:</strong> A winner’s reward pays its next horizon’s stake address first, so winning funds renewal. A
+miner that never wins funds the next horizon with an ordinary transaction early enough for it to pass
+the stake cutoff.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F26</span>.</li>
+</ul>
+<h3 id="c-l6-fork-window-and-catchup-limits"><span data-numbers="exempt">C-L6</span>. Fork window and catchup limits</h3>
+<ul>
+<li><strong>Picture:</strong> a depth gauge: 2–4 compared, 5 the deepest rollback, 6 or more goes to download.</li>
+<li><strong>Caption:</strong> A fork within 4 blocks (the <strong>fork window</strong>) is compared once each side holds 2 blocks above
+the fork point; rollback here is capped at 5. Catchup covers 2–5 blocks behind; 6 or more starts IBD.</li>
+<li><strong>New terms:</strong> fork window.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F51, F52, F53</span>.</li>
+</ul>
+<h3 id="c-l7-pins-and-partitions"><span data-numbers="exempt">C-L7</span>. Pins and partitions</h3>
+<ul>
+<li><strong>Picture:</strong> the restoration pin trailing the tip by 33–67 h; a network split longer than that drawn as
+two chains that never rejoin on their own.</li>
+<li><strong>Caption:</strong> A fork whose branch point lies behind the restoration pin or a checkpoint is never resolved
+automatically. A network split longer than the pin lag needs operators to rejoin it.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F58, F59, F61</span>.</li>
+</ul>
+<h3 id="c-l8-confirmation-depths"><span data-numbers="exempt">C-L8</span>. Confirmation depths</h3>
+<ul>
+<li><strong>Picture:</strong> a table on the timeline: 59 blocks (30 min) at 20%, 223 (1.9 h) at a third, 679 (5.7 h) at
+40%.</li>
+<li><strong>Caption:</strong> These depths keep reversals under one slot per century, against an attacker holding that
+share of all draws who may pick its fork point in hindsight. Not claimed: fast finality, safety above
+half, or security once only fees pay miners.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F62, F63</span>.</li>
+</ul>
+<h3 id="c-l9-long-scales-supply-and-vesting"><span data-numbers="exempt">C-L9</span>. Long scales: supply and vesting</h3>
+<ul>
+<li><strong>Picture:</strong> markers at 4 years (halving), 5 years (founders’ vesting ends), 20 years (stewardship
+vesting ends).</li>
+<li><strong>Caption:</strong> The founders’ 5% vests over five years and the stewardship fund’s 1.67% over twenty, with
+vesting enforced by the protocol. The reward is 50 coins, halving about every four years, and the cap
+is 450 million.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F37</span>.</li>
+</ul>
+<h2 id="what-this-didnt-cover">What this didn’t cover</h2>
+<ul>
+<li>How one slot works frame by frame, including the six header checks and compact blocks:
+<a href="/how-it-works/explainers/one-slot/">Deep dive: one slot</a>.</li>
+<li>How tickets, the open launch and the handover to coins work in detail:
+<a href="/how-it-works/explainers/launch-phase/">Deep dive: the launch phase</a>.</li>
+<li>What an attacker can and cannot do, step by step:
+<a href="/how-it-works/explainers/characters/">Tour: pick a character</a>, the attacker.</li>
+</ul>
+
+  </article>
+
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p><em>Designed by the founders, implemented, tested and reviewed entirely by Claude Code.</em></p>
+        <p>The code has been reviewed only by AI models (Claude). No independent human audit has taken place. Anthropic, the maker of Claude, is not a partner in this project. <a href="/disclosures/">Disclosures</a></p>
+        <nav aria-label="Social media">
+          <ul class="footer-social">
+            <li><a href="https://x.com/SpekCoin" rel="me noopener">X (@SpekCoin)</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

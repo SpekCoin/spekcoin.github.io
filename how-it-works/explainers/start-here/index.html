@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; object-src 'none'; base-uri 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Explainer drafts: start here · Spek</title>
+    <meta name="description" content="The shared start for every Spek explainer: coins, keys and blocks in plain words, then one 30-second slot.">
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/_astro/Base.Baff8jkI.css">
+<link rel="stylesheet" href="/_astro/Explainer.C70Hk4QA.css"></head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="wordmark" href="/" aria-label="Spek, home"><img class="wordmark-logo" src="/spek-logo.png" width="44" height="48" alt="">Spek</a>
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li>
+                <a href="/how-it-works/" aria-current="page">How it works</a>
+              </li><li>
+                <a href="/stewardship/">Stewardship</a>
+              </li><li>
+                <a href="/security/">Security</a>
+              </li><li>
+                <a href="/social/">Social</a>
+              </li>
+          </ul>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button" hidden>Theme</button>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      
+  <p class="breadcrumb"><a href="/how-it-works/">How it works</a> · <a href="/how-it-works/explainers/">Explainer drafts</a></p>
+  <aside class="callout callout-caveat explainer-draft" role="note">
+    <p class="callout-title">Draft for review</p>
+    <p>
+      These are storyboards for future animated explainers: each step lists the picture to draw, the caption to
+      show, the terms it introduces and the facts it cites. The white paper remains the description of the
+      protocol.
+    </p>
+  </aside>
+  <nav class="explainer-nav" aria-label="Explainer drafts">
+    <ul>
+      <li>
+          <a href="/how-it-works/explainers/">Overview</a>
+        </li><li>
+          <a href="/how-it-works/explainers/start-here/" aria-current="page">Start here</a>
+        </li><li>
+          <a href="/how-it-works/explainers/time-scales/">Tour: by time scale</a>
+        </li><li>
+          <a href="/how-it-works/explainers/characters/">Tour: pick a character</a>
+        </li><li>
+          <a href="/how-it-works/explainers/one-slot/">Deep dive: one slot</a>
+        </li><li>
+          <a href="/how-it-works/explainers/launch-phase/">Deep dive: the launch phase</a>
+        </li><li>
+          <a href="/how-it-works/explainers/terms/">Term ladder</a>
+        </li><li>
+          <a href="/how-it-works/explainers/facts/">Fact sheet</a>
+        </li>
+    </ul>
+  </nav>
+  <article class="document explainer">
+    <h1 id="start-here">Start here</h1>
+<p><strong>Audience promise:</strong> “No background needed. In about fifteen frames: what Spek keeps track of, who adds
+to it, and what happens in one 30-second slot.”</p>
+<p>Every tour and deep dive builds on this page, so it is the one place the basic words are introduced. Format
+per step: <strong>Picture</strong> (what the frame shows), <strong>Caption</strong> (what the viewer reads), <strong>New terms</strong> (from the
+<a href="/how-it-works/explainers/terms/">term ladder</a>), <strong>Facts</strong> (from the <a href="/how-it-works/explainers/facts/">fact sheet</a>).</p>
+<h2 id="high-pass-part-1-the-basics">High pass, part 1: the basics</h2>
+<h3 id="s-1-a-shared-record-of-who-owns-what"><span data-numbers="exempt">S-1</span>. A shared record of who owns what</h3>
+<ul>
+<li><strong>Picture:</strong> a ledger page with three lines: “Ana pays Ben 5”, “Ben pays Cai 2”, a coin icon beside each
+amount.</li>
+<li><strong>Caption:</strong> Spek keeps one shared record of who owns how much. The unit it counts is the <strong>coin</strong>. A
+message that moves coins from one owner to another is a <strong>transaction</strong>.</li>
+<li><strong>New terms:</strong> coin, transaction.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F70</span>.</li>
+</ul>
+<h3 id="s-2-owning-coins-means-holding-a-key"><span data-numbers="exempt">S-2</span>. Owning coins means holding a key</h3>
+<ul>
+<li><strong>Picture:</strong> a padlocked box of coins with an address written on the lid; a private key in a hand, a
+matching public key printed on the box.</li>
+<li><strong>Caption:</strong> Owning coins means holding a <strong>key</strong>: a pair of numbers, one kept private and one anyone may
+see. The private one makes a <strong>signature</strong>, proof that a message came from that key’s owner. Coins are
+kept at an <strong>address</strong>, and only the matching key can sign them away.</li>
+<li><strong>New terms:</strong> key, signature, address.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F70</span>.</li>
+</ul>
+<h3 id="s-3-many-computers-one-record"><span data-numbers="exempt">S-3</span>. Many computers, one record</h3>
+<ul>
+<li><strong>Picture:</strong> a ring of computers, each holding the same ledger page, lines drawn between neighbours.</li>
+<li><strong>Caption:</strong> No company keeps the record. Thousands of computers each keep their own copy. Each one is a
+<strong>node</strong>, and the nodes it is connected to are its <strong>peers</strong>. A node passes news only to its peers, and
+they pass it on.</li>
+<li><strong>New terms:</strong> node, peer.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F42</span>.</li>
+</ul>
+<h3 id="s-4-batches-in-order-checked-by-everyone"><span data-numbers="exempt">S-4</span>. Batches, in order, checked by everyone</h3>
+<ul>
+<li><strong>Picture:</strong> transactions dropping into a box; boxes linked into a row by arrows pointing back; each node
+holding a magnifying glass over the newest box.</li>
+<li><strong>Caption:</strong> Transactions are added in batches called <strong>blocks</strong>. Each block points to the one before
+it, so the blocks form a <strong>chain</strong>. Every node checks every block for itself. A block that follows every
+rule is <strong>valid</strong>; anything else is ignored, whoever sent it.</li>
+<li><strong>New terms:</strong> block, chain, valid.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F53, F70</span>.</li>
+</ul>
+<h2 id="high-pass-part-2-one-30-second-slot">High pass, part 2: one 30-second slot</h2>
+<h3 id="s-5-a-clock-that-never-stops"><span data-numbers="exempt">S-5</span>. A clock that never stops</h3>
+<ul>
+<li><strong>Picture:</strong> a ring clock split into 30-second wedges, one wedge glowing; under it a row of blocks, one
+per wedge, the newest dashed.</li>
+<li><strong>Caption:</strong> Time is cut into 30-second windows called <strong>slots</strong>, counted from the very first block.
+Every slot gets exactly one block, and the slot’s number <em>is</em> the block’s number.</li>
+<li><strong>New terms:</strong> slot.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F1, F2</span>.</li>
+</ul>
+<h3 id="s-6-who-makes-the-block-and-why"><span data-numbers="exempt">S-6</span>. Who makes the block, and why</h3>
+<ul>
+<li><strong>Picture:</strong> one node lifting the newest block into place; a small pile of new coins appears beside it.</li>
+<li><strong>Caption:</strong> A node that puts itself forward to make a slot’s block is a <strong>miner</strong>. The miner of each
+block is paid new coins plus the fees of the transactions it included: the <strong>reward</strong>, 50 coins per
+block today, halving about every four years. The reward is why anyone makes blocks.</li>
+<li><strong>New terms:</strong> miner, reward.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F37, F71</span>.</li>
+</ul>
+<h3 id="s-7-taking-part-coins-at-an-address"><span data-numbers="exempt">S-7</span>. Taking part: coins at an address</h3>
+<ul>
+<li><strong>Picture:</strong> a miner with a coin stack at its address, the stack labelled “40”; the padlock is open.</li>
+<li><strong>Caption:</strong> To take part, a miner keeps enough coins at one address: 40 today. That is its <strong>stake</strong>.
+Nothing is locked and nothing can be taken: the coins can be spent at any moment, and spending them only
+stops that address taking part.</li>
+<li><strong>New terms:</strong> stake.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F23, F24</span>.</li>
+</ul>
+<h3 id="s-8-everyone-draws-once"><span data-numbers="exempt">S-8</span>. Everyone draws once</h3>
+<ul>
+<li><strong>Picture:</strong> each miner drops one token into a funnel; out comes a number on a long ruler with its middle
+marked; the numbers furthest from the middle glow.</li>
+<li><strong>Caption:</strong> A <strong>hash</strong> is a fingerprint function: put anything in and a big number comes out, and a tiny
+change gives a totally different number. Each slot, each miner computes one hash, its <strong>draw</strong>. The
+number it gives is its <strong>score</strong>: how far the hash lands from the middle of all possible values. The
+highest score whose block is valid wins. One try each: no race, no power bill.</li>
+<li><strong>New terms:</strong> hash, draw, score.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F7, F8, F10</span>.</li>
+</ul>
+<h3 id="s-9-why-highest-score-is-a-sound-rule"><span data-numbers="exempt">S-9</span>. Why “highest score” is a sound rule</h3>
+<ul>
+<li><strong>Picture:</strong> two miners, one with three tokens, one with one; over many slots the first wins about three
+times as often.</li>
+<li><strong>Caption:</strong> Every draw is an independent random number, so a miner holding more draws wins
+proportionally more slots: a quarter of all draws wins about a quarter of the slots. Any rule over such
+draws gives the same odds; measuring from the middle is just the convention Spek picked.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F9, F67</span>.</li>
+</ul>
+<h3 id="s-10-labels-first-boxes-later"><span data-numbers="exempt">S-10</span>. Labels first, boxes later</h3>
+<ul>
+<li><strong>Picture:</strong> small tags flying between nodes for the first fifth of the clock; then three big boxes,
+each travelling only to the nodes that ask for it.</li>
+<li><strong>Caption:</strong> A block has a small label, its <strong>header</strong> (who made it, for which slot, the score’s
+ingredients, a signature), and its transactions, the <strong>body</strong>. For the first 6 seconds only headers
+travel, and every node sorts them by score. For the rest of the slot, nodes fetch the bodies of just the
+best three and check the best one.</li>
+<li><strong>New terms:</strong> header / body.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F4, F42</span>.</li>
+</ul>
+<h3 id="s-11-the-slot-closes"><span data-numbers="exempt">S-11</span>. The slot closes</h3>
+<ul>
+<li><strong>Picture:</strong> the wedge locks and the best block drops into the chain. Alternate frame: no block arrives,
+and every node draws the same outlined block at once.</li>
+<li><strong>Caption:</strong> At 30 seconds the slot is <strong>settled</strong>; until then it is unsettled. Every node adds the
+best-scoring block it holds that is valid. If none is valid, every node builds the same <strong>null block</strong>,
+with no transactions, without sending anything. A real block always outranks a null, so if a late
+winner turns up, every node ends on that same block.</li>
+<li><strong>New terms:</strong> settled / unsettled, null block.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F3, F45, F46</span>.</li>
+</ul>
+<h3 id="s-12-when-a-payment-is-safe"><span data-numbers="exempt">S-12</span>. When a payment is safe</h3>
+<ul>
+<li><strong>Picture:</strong> a payment inside a block; blocks stack on top; a counter ticks up beside a gauge labelled
+“attacker’s share of all draws”.</li>
+<li><strong>Caption:</strong> A payment in a block is <strong>confirmed</strong>; each block added on top is one more
+<strong>confirmation</strong>. How many to wait depends on the attacker to rule out: about 30 minutes against an
+attacker holding a fifth of all draws, about 2 hours against one holding a third, even one that picks
+its moment in hindsight.</li>
+<li><strong>New terms:</strong> confirmed / confirmations.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F62</span>.</li>
+</ul>
+<h3 id="s-13-limits-part-1-old-keys-and-old-history"><span data-numbers="exempt">S-13</span>. Limits, part 1: old keys and old history</h3>
+<ul>
+<li><strong>Picture:</strong> the chain splitting into two short branches; a hand holding an old key, signing blocks on a
+branch far back; a line drawn across the chain, the branch stopped at it.</li>
+<li><strong>Caption:</strong> Sometimes two versions of the newest blocks compete: a <strong>fork</strong>. Making blocks costs nothing
+and nothing is ever taken away, so a key that held stake long ago could later sign blocks for an old
+version of the chain, even after selling its coins. This is called <strong>nothing at stake</strong>, and Spek cannot
+stop the signing. What bounds it: a running node never rewrites more than 33–67 hours of its chain.</li>
+<li><strong>New terms:</strong> fork, nothing at stake.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F58, F60</span>.</li>
+</ul>
+<h3 id="s-14-limits-part-2-what-a-newcomer-has-to-trust"><span data-numbers="exempt">S-14</span>. Limits, part 2: what a newcomer has to trust</h3>
+<ul>
+<li><strong>Picture:</strong> a new node unboxing its software; inside, a short list of block fingerprints; a small
+warning tag beside the signature icon.</li>
+<li><strong>Caption:</strong> A brand-new node has no history of its own, so it trusts fingerprints of real blocks shipped
+with its software, <strong>checkpoints</strong>, and signed <strong>pin files</strong> between releases. Three more limits: the
+signature scheme, SQIsign, is not a NIST standard; the code has been reviewed only by AI models, with no
+independent human audit; and the design is meant to stay safe against an attacker holding less than 0.38
+of all draws (a bit under two in five), not more.</li>
+<li><strong>New terms:</strong> checkpoint / pin file.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F39, F59, F63</span>.</li>
+</ul>
+<p><strong>Recap card:</strong> coins sit at addresses, moved by signed transactions; nodes check every block; one block
+per 30-second slot; each funded address gets one draw, and the highest valid score wins; nobody valid
+means the same null block everywhere; confirmations measure safety against an attacker’s share; old keys
+and newcomers’ trust in checkpoints are the open edges.</p>
+<h2 id="where-next">Where next</h2>
+<ul>
+<li><strong><a href="/how-it-works/explainers/time-scales/">Tour: by time scale</a></strong> (recommended next): zooms out from 30
+seconds to years, one thing Spek does at each scale.</li>
+<li><strong><a href="/how-it-works/explainers/characters/">Tour: pick a character</a></strong>: the same system seen by a miner, a
+checker, a returning node and an attacker.</li>
+<li><strong><a href="/how-it-works/explainers/one-slot/">Deep dive: one slot</a></strong> and <strong><a href="/how-it-works/explainers/launch-phase/">the launch
+phase</a></strong>: for after a tour.</li>
+</ul>
+
+  </article>
+
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p><em>Designed by the founders, implemented, tested and reviewed entirely by Claude Code.</em></p>
+        <p>The code has been reviewed only by AI models (Claude). No independent human audit has taken place. Anthropic, the maker of Claude, is not a partner in this project. <a href="/disclosures/">Disclosures</a></p>
+        <nav aria-label="Social media">
+          <ul class="footer-social">
+            <li><a href="https://x.com/SpekCoin" rel="me noopener">X (@SpekCoin)</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; object-src 'none'; base-uri 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Explainer drafts: term ladder · Spek</title>
+    <meta name="description" content="The order in which every Spek explainer introduces its terms, each with the plain line shown before the name.">
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/_astro/Base.Baff8jkI.css">
+<link rel="stylesheet" href="/_astro/Explainer.C70Hk4QA.css"></head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="wordmark" href="/" aria-label="Spek, home"><img class="wordmark-logo" src="/spek-logo.png" width="44" height="48" alt="">Spek</a>
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li>
+                <a href="/how-it-works/" aria-current="page">How it works</a>
+              </li><li>
+                <a href="/stewardship/">Stewardship</a>
+              </li><li>
+                <a href="/security/">Security</a>
+              </li><li>
+                <a href="/social/">Social</a>
+              </li>
+          </ul>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button" hidden>Theme</button>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      
+  <p class="breadcrumb"><a href="/how-it-works/">How it works</a> · <a href="/how-it-works/explainers/">Explainer drafts</a></p>
+  <aside class="callout callout-caveat explainer-draft" role="note">
+    <p class="callout-title">Draft for review</p>
+    <p>
+      These are storyboards for future animated explainers: each step lists the picture to draw, the caption to
+      show, the terms it introduces and the facts it cites. The white paper remains the description of the
+      protocol.
+    </p>
+  </aside>
+  <nav class="explainer-nav" aria-label="Explainer drafts">
+    <ul>
+      <li>
+          <a href="/how-it-works/explainers/">Overview</a>
+        </li><li>
+          <a href="/how-it-works/explainers/start-here/">Start here</a>
+        </li><li>
+          <a href="/how-it-works/explainers/time-scales/">Tour: by time scale</a>
+        </li><li>
+          <a href="/how-it-works/explainers/characters/">Tour: pick a character</a>
+        </li><li>
+          <a href="/how-it-works/explainers/one-slot/">Deep dive: one slot</a>
+        </li><li>
+          <a href="/how-it-works/explainers/launch-phase/">Deep dive: the launch phase</a>
+        </li><li>
+          <a href="/how-it-works/explainers/terms/" aria-current="page">Term ladder</a>
+        </li><li>
+          <a href="/how-it-works/explainers/facts/">Fact sheet</a>
+        </li>
+    </ul>
+  </nav>
+  <article class="document explainer">
+    <h1 id="term-ladder">Term ladder</h1>
+<p>The order in which every explainer introduces terms. Every page follows it, and <code>tools/check-explainers.mjs</code>
+checks it.</p>
+<ol>
+<li><strong>Plain words first, then the name.</strong> “Each funded address gets one chance per slot. That chance is called a
+<strong>draw</strong>.” Never the name first.</li>
+<li><strong>At most three new terms per step</strong>, two as the target, and a step uses only terms introduced
+earlier, on its own page or on a page it builds on (the tours and deep dives build on
+<a href="/how-it-works/explainers/start-here/">Start here</a>).</li>
+<li><strong>Same order everywhere.</strong> A page may skip a rung it does not need, but never introduces a term before one
+it depends on (the “needs” column, which names those terms).</li>
+<li><strong>Zoom tag.</strong> H = high (the whole picture), M = medium (the parts and how they connect), L = low (the exact
+rules). A term tagged L never appears in a high pass.</li>
+<li><strong>No words from outside the ladder in a high or medium caption.</strong> Words such as parent, commit, bandwidth,
+coinbase and nonce are replaced by plain words (“the previous block”, “add to its chain”, “network
+traffic”) or kept for the low pass, where a term is named with its plain line.</li>
+<li>On screen, a “terms so far” strip lists every term introduced, each linked to the
+<a href="/how-it-works/glossary/">glossary</a>. The plain line below is what the strip shows on hover.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Plain line (shown first)</th>
+<th>Needs (terms first)</th>
+<th>Zoom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>coin</td>
+<td>The unit of value Spek keeps a record of.</td>
+<td>none</td>
+<td>H</td>
+</tr>
+<tr>
+<td>transaction</td>
+<td>A signed message that moves coins from one owner to another.</td>
+<td>coin</td>
+<td>H</td>
+</tr>
+<tr>
+<td>key</td>
+<td>A pair of numbers: a private key only its owner holds, and a public key anyone may see. Whoever holds the private key controls the coins.</td>
+<td>none</td>
+<td>H</td>
+</tr>
+<tr>
+<td>signature</td>
+<td>Proof, made with a private key, that a message really came from that key’s owner. Every transaction and every block carries one. Spek uses SQIsign, built to resist quantum computers.</td>
+<td>key</td>
+<td>H</td>
+</tr>
+<tr>
+<td>address</td>
+<td>A place coins are kept. Only the matching key can spend them.</td>
+<td>coin, key</td>
+<td>H</td>
+</tr>
+<tr>
+<td>node</td>
+<td>A computer running the Spek software, holding its own copy of the record.</td>
+<td>none</td>
+<td>H</td>
+</tr>
+<tr>
+<td>peer</td>
+<td>Another node a node is connected to. Nodes pass messages only to their peers.</td>
+<td>node</td>
+<td>H</td>
+</tr>
+<tr>
+<td>block</td>
+<td>A batch of transactions, added to the record together.</td>
+<td>transaction</td>
+<td>H</td>
+</tr>
+<tr>
+<td>chain</td>
+<td>The blocks in order, each pointing to the one before it.</td>
+<td>block</td>
+<td>H</td>
+</tr>
+<tr>
+<td>valid</td>
+<td>Follows every rule. Each node checks every block for itself and ignores anything invalid, whoever sent it.</td>
+<td>block</td>
+<td>H</td>
+</tr>
+<tr>
+<td>slot</td>
+<td>A 30-second window. Every slot gets exactly one block, and the slot’s number is the block’s number.</td>
+<td>chain</td>
+<td>H</td>
+</tr>
+<tr>
+<td>settled / unsettled</td>
+<td>A slot is unsettled while it is being decided and settled once it closes.</td>
+<td>slot</td>
+<td>H</td>
+</tr>
+<tr>
+<td>miner</td>
+<td>A node that puts itself forward to make a slot’s block: one try per slot, not a race.</td>
+<td>node, slot</td>
+<td>H</td>
+</tr>
+<tr>
+<td>reward</td>
+<td>New coins paid to the miner of each block: the reason anyone makes blocks.</td>
+<td>coin, miner</td>
+<td>H</td>
+</tr>
+<tr>
+<td>stake</td>
+<td>Coins a miner keeps at an address to take part. Nothing is locked; they can be spent any time.</td>
+<td>address, miner</td>
+<td>H</td>
+</tr>
+<tr>
+<td>hash</td>
+<td>A fingerprint function: any input gives a fixed-size number, and a tiny change gives a totally different number.</td>
+<td>none</td>
+<td>H</td>
+</tr>
+<tr>
+<td>draw</td>
+<td>The one chance a funded address gets in a slot: one hash.</td>
+<td>stake, hash</td>
+<td>H</td>
+</tr>
+<tr>
+<td>score</td>
+<td>The number a draw produces. The highest score whose block is valid wins the slot.</td>
+<td>draw</td>
+<td>H</td>
+</tr>
+<tr>
+<td>header / body</td>
+<td>The header is a block’s small label: who made it, for which slot, the score’s ingredients, a signature. The body is the transactions.</td>
+<td>block</td>
+<td>H</td>
+</tr>
+<tr>
+<td>null block</td>
+<td>The block with no transactions that every node builds the same way when no valid block arrives for a slot.</td>
+<td>slot, score</td>
+<td>H</td>
+</tr>
+<tr>
+<td>confirmed / confirmations</td>
+<td>A transaction is confirmed once it is in a block; each block added on top is one more confirmation.</td>
+<td>block, settled / unsettled</td>
+<td>H</td>
+</tr>
+<tr>
+<td>fork</td>
+<td>Two versions of the newest blocks, competing.</td>
+<td>chain</td>
+<td>H</td>
+</tr>
+<tr>
+<td>nothing at stake</td>
+<td>Making blocks costs nothing and nothing is taken away, so a key that once held stake could later sign blocks for an old version of the chain.</td>
+<td>stake, fork</td>
+<td>H</td>
+</tr>
+<tr>
+<td>checkpoint / pin file</td>
+<td>Fingerprints of real blocks shipped with the software (and signed updates between releases), which any chain a new node accepts must match.</td>
+<td>node, chain</td>
+<td>H</td>
+</tr>
+<tr>
+<td>launch phase</td>
+<td>The first 45 days, before anyone holds coins.</td>
+<td>stake</td>
+<td>H</td>
+</tr>
+<tr>
+<td>ticket</td>
+<td>During the launch phase, proof of about a day of computer work, which lets one key draw for one 3-day round.</td>
+<td>draw, launch phase</td>
+<td>H</td>
+</tr>
+<tr>
+<td>beacon</td>
+<td>A random number for each 12-hour period that every score in that period is computed from. Nobody can know it until a particular block exists.</td>
+<td>score</td>
+<td>M</td>
+</tr>
+<tr>
+<td>epoch</td>
+<td>The 12-hour period (1,440 slots) one beacon covers.</td>
+<td>slot, beacon</td>
+<td>M</td>
+</tr>
+<tr>
+<td>draw secret</td>
+<td>A secret number a miner holds for each slot, prepared years ahead and shown only in that slot.</td>
+<td>draw</td>
+<td>M</td>
+</tr>
+<tr>
+<td>horizon / horizon root</td>
+<td>About 8.4 years of draw secrets, fixed all at once by one fingerprint, the horizon root.</td>
+<td>hash, draw secret</td>
+<td>M</td>
+</tr>
+<tr>
+<td>segment / round</td>
+<td>A 3-day stretch of 8,640 slots. Draw secrets come in one hash chain per segment; launch tickets come one per key per round.</td>
+<td>slot</td>
+<td>M</td>
+</tr>
+<tr>
+<td>election seed</td>
+<td>A running value that every block mixes its winner’s draw secret into. Beacons are read from it.</td>
+<td>beacon, draw secret</td>
+<td>M</td>
+</tr>
+<tr>
+<td>output</td>
+<td>Coins at an address arrive in separate pieces, one per payment received. Each piece is an output, and it is spent whole.</td>
+<td>transaction, address</td>
+<td>M</td>
+</tr>
+<tr>
+<td>stake address / stake output / stake unit</td>
+<td>The address built from a key and its horizon root; the one output there that counts; the least it must hold (40 coins today).</td>
+<td>stake, horizon / horizon root, output</td>
+<td>M</td>
+</tr>
+<tr>
+<td>stake cutoff</td>
+<td>The point new stake must be older than before it counts: a day to a day and a half.</td>
+<td>beacon, stake address / stake output / stake unit</td>
+<td>M</td>
+</tr>
+<tr>
+<td>genesis block</td>
+<td>The very first block, built once at launch. Everyone can rebuild it from public inputs.</td>
+<td>chain</td>
+<td>M</td>
+</tr>
+<tr>
+<td>ticket record</td>
+<td>The note of a ticket written into a block. A ticket counts only once its record is in a block.</td>
+<td>block, ticket</td>
+<td>M</td>
+</tr>
+<tr>
+<td>open launch</td>
+<td>The public process that fills the genesis block from everyone’s submitted tickets.</td>
+<td>genesis block, ticket record</td>
+<td>M</td>
+</tr>
+<tr>
+<td>RandomX</td>
+<td>The work function tickets are made with, built for ordinary processors.</td>
+<td>ticket</td>
+<td>M</td>
+</tr>
+<tr>
+<td>ranking / top three</td>
+<td>Each node sorts the headers it hears by score and fetches the bodies of only the best three.</td>
+<td>peer, score, header / body</td>
+<td>M</td>
+</tr>
+<tr>
+<td>work / chain weight</td>
+<td>A number for each block computed from how close its score came to the maximum, summed along a chain. Not proof of work: no computation is spent on it.</td>
+<td>chain, score</td>
+<td>M</td>
+</tr>
+<tr>
+<td>reorganisation</td>
+<td>Switching from a node’s newest blocks to a heavier competing version.</td>
+<td>fork, work / chain weight</td>
+<td>M</td>
+</tr>
+<tr>
+<td>catchup</td>
+<td>How a node a few blocks behind gets back in step, in seconds.</td>
+<td>peer, chain</td>
+<td>M</td>
+</tr>
+<tr>
+<td>IBD (initial block download)</td>
+<td>How a new or long-offline node downloads and checks the whole chain.</td>
+<td>peer, valid</td>
+<td>M</td>
+</tr>
+<tr>
+<td>restoration pin</td>
+<td>A running node’s own line in the sand, 33–67 hours back, below which it never rewrites its chain.</td>
+<td>reorganisation</td>
+<td>M</td>
+</tr>
+<tr>
+<td>fork window</td>
+<td>How deep a fork near the tip is compared directly: 4 blocks.</td>
+<td>fork, reorganisation</td>
+<td>L</td>
+</tr>
+<tr>
+<td>equivocation</td>
+<td>Signing two different headers for one slot. That miner loses the slot on every node.</td>
+<td>signature</td>
+<td>L</td>
+</tr>
+<tr>
+<td>verified clock / Roughtime</td>
+<td>Nodes take time from several signed time servers, not from their own clock alone.</td>
+<td>slot</td>
+<td>L</td>
+</tr>
+<tr>
+<td><code>M</code>, middle-out</td>
+<td>The middle of the hash space; the score is the distance from it.</td>
+<td>score</td>
+<td>L</td>
+</tr>
+<tr>
+<td>BLAKE3</td>
+<td>The hash function used everywhere in Spek.</td>
+<td>hash</td>
+<td>L</td>
+</tr>
+<tr>
+<td>merkle root</td>
+<td>One fingerprint of all a block’s transactions, kept in its header.</td>
+<td>hash, header / body</td>
+<td>L</td>
+</tr>
+<tr>
+<td>mempool</td>
+<td>The transactions a node has heard about that are not in a block yet.</td>
+<td>transaction, node</td>
+<td>L</td>
+</tr>
+<tr>
+<td>compact block</td>
+<td>A block sent as short ids of transactions the receiver already holds in its mempool.</td>
+<td>ranking / top three, mempool</td>
+<td>L</td>
+</tr>
+<tr>
+<td>stake program</td>
+<td>The 32-byte value that makes up a stake address.</td>
+<td>stake address / stake output / stake unit</td>
+<td>L</td>
+</tr>
+<tr>
+<td>round hash</td>
+<td>The block hash a launch round’s ticket search is keyed to.</td>
+<td>ticket, segment / round</td>
+<td>L</td>
+</tr>
+</tbody>
+</table>
+
+  </article>
+
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p><em>Designed by the founders, implemented, tested and reviewed entirely by Claude Code.</em></p>
+        <p>The code has been reviewed only by AI models (Claude). No independent human audit has taken place. Anthropic, the maker of Claude, is not a partner in this project. <a href="/disclosures/">Disclosures</a></p>
+        <nav aria-label="Social media">
+          <ul class="footer-social">
+            <li><a href="https://x.com/SpekCoin" rel="me noopener">X (@SpekCoin)</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

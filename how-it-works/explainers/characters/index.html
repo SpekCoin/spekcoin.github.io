@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; object-src 'none'; base-uri 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Explainer drafts: tour by character · Spek</title>
+    <meta name="description" content="Spek seen by four characters: a miner, a node checking blocks, a node rejoining, and an attacker, with what stops each attack and what is left over.">
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/_astro/Base.Baff8jkI.css">
+<link rel="stylesheet" href="/_astro/Explainer.C70Hk4QA.css"></head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="wordmark" href="/" aria-label="Spek, home"><img class="wordmark-logo" src="/spek-logo.png" width="44" height="48" alt="">Spek</a>
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li>
+                <a href="/how-it-works/" aria-current="page">How it works</a>
+              </li><li>
+                <a href="/stewardship/">Stewardship</a>
+              </li><li>
+                <a href="/security/">Security</a>
+              </li><li>
+                <a href="/social/">Social</a>
+              </li>
+          </ul>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button" hidden>Theme</button>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      
+  <p class="breadcrumb"><a href="/how-it-works/">How it works</a> · <a href="/how-it-works/explainers/">Explainer drafts</a></p>
+  <aside class="callout callout-caveat explainer-draft" role="note">
+    <p class="callout-title">Draft for review</p>
+    <p>
+      These are storyboards for future animated explainers: each step lists the picture to draw, the caption to
+      show, the terms it introduces and the facts it cites. The white paper remains the description of the
+      protocol.
+    </p>
+  </aside>
+  <nav class="explainer-nav" aria-label="Explainer drafts">
+    <ul>
+      <li>
+          <a href="/how-it-works/explainers/">Overview</a>
+        </li><li>
+          <a href="/how-it-works/explainers/start-here/">Start here</a>
+        </li><li>
+          <a href="/how-it-works/explainers/time-scales/">Tour: by time scale</a>
+        </li><li>
+          <a href="/how-it-works/explainers/characters/" aria-current="page">Tour: pick a character</a>
+        </li><li>
+          <a href="/how-it-works/explainers/one-slot/">Deep dive: one slot</a>
+        </li><li>
+          <a href="/how-it-works/explainers/launch-phase/">Deep dive: the launch phase</a>
+        </li><li>
+          <a href="/how-it-works/explainers/terms/">Term ladder</a>
+        </li><li>
+          <a href="/how-it-works/explainers/facts/">Fact sheet</a>
+        </li>
+    </ul>
+  </nav>
+  <article class="document explainer">
+    <h1 id="tour-pick-a-character">Tour: pick a character</h1>
+<p><strong>Spine:</strong> four characters, each with their own walkthrough; the viewer picks which to follow first.</p>
+<ol>
+<li><strong>The miner</strong>: wants to make blocks and earn the reward.</li>
+<li><strong>The checker</strong>: any node, deciding which block to accept this slot.</li>
+<li><strong>The returner</strong>: a node that was offline, or brand new, and must rejoin.</li>
+<li><strong>The attacker</strong>: wants to take over slots or rewrite history. Aimed at crypto-literate skeptics: every
+attack ends with what stops it and what is left over.</li>
+</ol>
+<p><strong>Audience promise:</strong> “Pick a character. See Spek from where they stand.”</p>
+<p><strong>Builds on:</strong> <a href="/how-it-works/explainers/start-here/">Start here</a>.</p>
+<h2 id="high-pass-one-minute-with-each-character">High pass: one minute with each character</h2>
+<h3 id="d-h0-the-stage-recap"><span data-numbers="exempt">D-H0</span>. The stage (recap)</h3>
+<ul>
+<li><strong>Picture:</strong> a ring clock of 30-second wedges over a row of blocks; four character cards below.</li>
+<li><strong>Caption:</strong> One block per 30-second slot. Each miner with enough stake gets one draw per slot, and the
+highest valid score wins. Four characters see this differently.</li>
+<li><strong>New terms:</strong> none (recap of Start here).</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F1, F7</span>.</li>
+</ul>
+<h3 id="d-h1-the-miner-one-draw-per-slot"><span data-numbers="exempt">D-H1</span>. The miner: one draw per slot</h3>
+<ul>
+<li><strong>Picture:</strong> the miner holding a coin stack at its address, dropping one token into a funnel each slot.</li>
+<li><strong>Caption:</strong> The miner keeps 40 coins at one address and gets one draw each slot: one hash, no race, no
+power bill. Its share of all draws is its share of the blocks, since any rule over independent draws
+gives the same odds. Nothing is locked: spending is never blocked. New coins only <em>start to count</em> after
+a day to a day and a half.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F9, F10, F24, F25, F67</span>.</li>
+</ul>
+<h3 id="d-h2-the-checker-labels-first-boxes-later"><span data-numbers="exempt">D-H2</span>. The checker: labels first, boxes later</h3>
+<ul>
+<li><strong>Picture:</strong> the checker node with an inbox of small tags in the first 6 s, then three big boxes.</li>
+<li><strong>Caption:</strong> Every node is a checker. For the first 6 seconds it collects headers and sorts them by
+score. Then it fetches the bodies of only the best three and checks the best one. At 30 seconds the slot
+is settled: it adds that block, or, if none is valid, the null block every node builds the same way.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F4, F42, F45</span>.</li>
+</ul>
+<h3 id="d-h3-the-returner-get-back-in-step"><span data-numbers="exempt">D-H3</span>. The returner: get back in step</h3>
+<ul>
+<li><strong>Picture:</strong> a node waking up next to a chain that grew while it slept; it pulls the missing blocks.</li>
+<li><strong>Caption:</strong> A node that was away asks its peers for the blocks it missed and checks every one before
+accepting it. If there is a fork, it follows the version with more total weight behind it. It keeps
+mining on its own chain while it catches up.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F49, F53, F55</span>.</li>
+</ul>
+<h3 id="d-h4-the-attacker-two-locked-doors-and-a-bounded-one"><span data-numbers="exempt">D-H4</span>. The attacker: two locked doors and a bounded one</h3>
+<ul>
+<li><strong>Picture:</strong> a hooded figure facing three doors: “try again” (locked), “know the winner early” (locked),
+“rewrite history” (a door held by a chain with a fixed length).</li>
+<li><strong>Caption:</strong> It cannot try again for a better score: each miner’s one secret per slot was fixed years
+earlier. It cannot know winners early: nobody can until each winner’s header appears. Rewriting history
+is <em>bounded</em>, not locked: a running node never rewrites more than 33–67 hours, and a brand-new node has
+to trust its checkpoints. Against an attacker holding a third of all draws, picking its moment in
+hindsight, about 2 hours of confirmations makes a payment safe.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F15, F20, F58, F59, F62</span>.</li>
+</ul>
+<h3 id="d-h5-everyone-on-day-one"><span data-numbers="exempt">D-H5</span>. Everyone, on day one</h3>
+<ul>
+<li><strong>Picture:</strong> all four characters at an empty starting line, their coin badges empty.</li>
+<li><strong>Caption:</strong> At the start nobody holds coins. For the first 45 days, the <strong>launch phase</strong>, a draw is
+earned by a <strong>ticket</strong> instead: about a day of ordinary computer work, letting one key draw for one
+3-day round. After that, coins.</li>
+<li><strong>New terms:</strong> launch phase, ticket.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F28, F29</span>.</li>
+</ul>
+<h3 id="d-h6-what-none-of-them-can-change"><span data-numbers="exempt">D-H6</span>. What none of them can change</h3>
+<ul>
+<li><strong>Picture:</strong> the four characters around a notice board of limits.</li>
+<li><strong>Caption:</strong> Old keys can sign an old version of the chain at no cost (nothing at stake); pins and
+checkpoints are the answer, and newcomers must trust the checkpoints. SQIsign is not a NIST standard.
+The code has been reviewed only by AI models. The design is meant for an attacker below 0.38 of all
+draws.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F39, F59, F60, F63</span>.</li>
+</ul>
+<p><strong>High-pass recap card:</strong> the miner gets one draw per slot for held coins; the checker sorts labels and
+checks the best box; the returner checks everything it missed and follows the heaviest chain; the attacker
+can only buy more draws, and old history is bounded rather than locked.</p>
+<h2 id="medium-pass-each-characters-walkthrough">Medium pass: each character’s walkthrough</h2>
+<h3 id="the-miner">The miner</h3>
+<h4 id="d-m1-a-secret-for-every-slot"><span data-numbers="exempt">D-M1</span>. A secret for every slot</h4>
+<ul>
+<li><strong>Picture:</strong> the miner writing one sealed envelope per slot, a long ribbon of them.</li>
+<li><strong>Caption:</strong> Each slot the miner hashes a secret number it holds for that slot, its <strong>draw secret</strong>. Only
+the miner can compute it, and the miner shows it only in that slot’s header.</li>
+<li><strong>New terms:</strong> draw secret.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F7, F12</span>.</li>
+</ul>
+<h4 id="d-m2-years-of-secrets-fixed-at-once"><span data-numbers="exempt">D-M2</span>. Years of secrets, fixed at once</h4>
+<ul>
+<li><strong>Picture:</strong> the ribbon of envelopes ending in one wax seal with a fingerprint.</li>
+<li><strong>Caption:</strong> About 8.4 years of draw secrets, a <strong>horizon</strong>, are created at once. One fingerprint, the
+<strong>horizon root</strong>, fixes them and allows exactly one per slot.</li>
+<li><strong>New terms:</strong> horizon / horizon root.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F13, F14</span>.</li>
+</ul>
+<h4 id="d-m3-coins-come-in-pieces"><span data-numbers="exempt">D-M3</span>. Coins come in pieces</h4>
+<ul>
+<li><strong>Picture:</strong> an address holding three separate coin stacks, each tagged with the payment that made it.</li>
+<li><strong>Caption:</strong> Coins at an address arrive as separate pieces, one per payment received. Each piece is an
+<strong>output</strong>, spent whole.</li>
+<li><strong>New terms:</strong> output.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F70</span>.</li>
+</ul>
+<h4 id="d-m4-the-address-that-counts"><span data-numbers="exempt">D-M4</span>. The address that counts</h4>
+<ul>
+<li><strong>Picture:</strong> an address box built from the miner’s key and the wax seal, holding one stack labelled 40.</li>
+<li><strong>Caption:</strong> The miner’s <strong>stake address</strong> is built from its key and its horizon root. One output there
+counts, the <strong>stake output</strong>, worth at least a <strong>stake unit</strong>: 40 coins today.</li>
+<li><strong>New terms:</strong> stake address / stake output / stake unit.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F23</span>.</li>
+</ul>
+<h4 id="d-m5-what-the-score-is-computed-from"><span data-numbers="exempt">D-M5</span>. What the score is computed from</h4>
+<ul>
+<li><strong>Picture:</strong> a number appearing above the crowd 12 hours before a period begins.</li>
+<li><strong>Caption:</strong> Each 12-hour period, an <strong>epoch</strong>, has one random number that every score in it is computed
+from, the <strong>beacon</strong>. Nobody could know it until the block it is read from existed; from then on everyone
+knows it, 12 hours before it is used. The miner can then compute its own scores ahead, but not change
+them.</li>
+<li><strong>New terms:</strong> beacon, epoch.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F19, F20</span>.</li>
+</ul>
+<h4 id="d-m6-making-the-block"><span data-numbers="exempt">D-M6</span>. Making the block</h4>
+<ul>
+<li><strong>Picture:</strong> a checklist: in step? allowed to draw? draw, build, sign, save, send the header.</li>
+<li><strong>Caption:</strong> At the slot boundary the miner checks that its chain is up to date and that it may draw, by
+the same rule every other node applies; otherwise it skips the slot. Then it computes its score, builds
+a block, signs it, saves it so a restart repeats the same header, and sends the header.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F38, F48</span>.</li>
+</ul>
+<h4 id="d-m7-winning-and-renewing"><span data-numbers="exempt">D-M7</span>. Winning and renewing</h4>
+<ul>
+<li><strong>Picture:</strong> a reward stack flowing into a second, future address.</li>
+<li><strong>Caption:</strong> A winner’s reward first funds its next horizon’s stake address, so winning pays for
+renewal. A miner that never wins renews with an ordinary transaction. Spending the stake ends its draws
+from the next block; nothing is ever taken away.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F24, F26</span>.</li>
+</ul>
+<h4 id="d-m8-in-the-launch-phase-writing-the-ticket-down"><span data-numbers="exempt">D-M8</span>. In the launch phase: writing the ticket down</h4>
+<ul>
+<li><strong>Picture:</strong> the miner’s desktop finding a ticket; the ticket’s note written into a block.</li>
+<li><strong>Caption:</strong> In the first 45 days the miner needs one ticket per 3-day round. It counts once its
+<strong>ticket record</strong> is written into a block, before the beacon it will compete against exists.</li>
+<li><strong>New terms:</strong> ticket record.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F28, F30</span>.</li>
+</ul>
+<h4 id="d-m9-in-the-launch-phase-the-very-first-block"><span data-numbers="exempt">D-M9</span>. In the launch phase: the very first block</h4>
+<ul>
+<li><strong>Picture:</strong> a public board of submitted tickets, sealed, then poured into the first block.</li>
+<li><strong>Caption:</strong> The first 36 hours count only the tickets placed in the very first block, the <strong>genesis
+block</strong>, by the <strong>open launch</strong>: a public submission that opens at a Bitcoin block and is sealed before a
+later one.</li>
+<li><strong>New terms:</strong> genesis block, open launch.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F32, F33, F34, F35</span>.</li>
+</ul>
+<h3 id="the-checker">The checker</h3>
+<h4 id="d-m10-six-gates-cheapest-first"><span data-numbers="exempt">D-M10</span>. Six gates, cheapest first</h4>
+<ul>
+<li><strong>Picture:</strong> a header passing six gates; most junk stopped at gates 1–2.</li>
+<li><strong>Caption:</strong> For each header: the right size; a claimed score that could make the top five; room to check
+it; the signature and the draw secret; the right slot and a known previous block; finally, whether the
+stake address holds a stake output that counts. The cheap gates take microseconds; a header that passes
+them costs one signature check, a few milliseconds.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F40, F41</span>.</li>
+</ul>
+<h4 id="d-m11-ranking-and-pulling"><span data-numbers="exempt">D-M11</span>. Ranking and pulling</h4>
+<ul>
+<li><strong>Picture:</strong> the podium of five, bodies for places 1–3, place 1 from three peers.</li>
+<li><strong>Caption:</strong> The checker keeps the best five headers, its <strong>ranking</strong>, and asks for bodies only for the
+<strong>top three</strong>. Bodies are never pushed, so a flood of unranked blocks costs no network traffic. The
+current slot’s best candidate is checked in a reserved lane ahead of all other work.</li>
+<li><strong>New terms:</strong> ranking / top three.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F42, F44</span>.</li>
+</ul>
+<h4 id="d-m12-add-or-null"><span data-numbers="exempt">D-M12</span>. Add, or null</h4>
+<ul>
+<li><strong>Picture:</strong> the boundary; the checker walks the podium down to the first valid body in hand.</li>
+<li><strong>Caption:</strong> At 30 seconds it adds the best valid block it holds, or the null block. Any real block
+outranks a null, so a late winner replaces it and every node ends on the same block. A miner caught
+signing two different headers for one slot loses that slot on every node.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F45, F46, F47</span>.</li>
+</ul>
+<h3 id="the-returner">The returner</h3>
+<h4 id="d-m13-a-few-blocks-behind-catchup"><span data-numbers="exempt">D-M13</span>. A few blocks behind: catchup</h4>
+<ul>
+<li><strong>Picture:</strong> a node two blocks behind fetching the newest block and walking back to the shared block.</li>
+<li><strong>Caption:</strong> A node 2–5 blocks behind does <strong>catchup</strong>: it fetches a peer’s newest block and walks
+backwards until it finds where they agree. This takes seconds.</li>
+<li><strong>New terms:</strong> catchup.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F52</span>.</li>
+</ul>
+<h4 id="d-m14-far-behind-or-brand-new-download"><span data-numbers="exempt">D-M14</span>. Far behind or brand new: download</h4>
+<ul>
+<li><strong>Picture:</strong> headers streaming in fast, then bodies applied one at a time with a check mark each.</li>
+<li><strong>Caption:</strong> A node 6 or more blocks behind, or new, does an <strong>initial block download (IBD)</strong>: headers in
+batches, checked in parallel, then each body applied in order with exactly the checks used live. It
+waits for at least 8 peers first, and keeps mining on its own chain the whole time.</li>
+<li><strong>New terms:</strong> IBD (initial block download).</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F53, F54, F55</span>.</li>
+</ul>
+<h4 id="d-m15-which-chain-to-follow"><span data-numbers="exempt">D-M15</span>. Which chain to follow</h4>
+<ul>
+<li><strong>Picture:</strong> two branches, each block with a weight; the heavier branch lit.</li>
+<li><strong>Caption:</strong> Each block has a <strong>work</strong> value computed from how close its score came to the maximum (not
+proof of work: nothing is spent computing it); a null counts zero. The returner follows the chain with
+the most total work, the highest <strong>chain weight</strong>.</li>
+<li><strong>New terms:</strong> work / chain weight.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F49</span>.</li>
+</ul>
+<h4 id="d-m16-switching-branches"><span data-numbers="exempt">D-M16</span>. Switching branches</h4>
+<ul>
+<li><strong>Picture:</strong> the returner stepping from its own lighter branch onto the heavier one, a copy of the record
+in its hand.</li>
+<li><strong>Caption:</strong> Moving from its own newest blocks to a heavier version is a <strong>reorganisation</strong>. It is tried
+on a copy of the record before anything changes.</li>
+<li><strong>New terms:</strong> reorganisation.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F51</span>.</li>
+</ul>
+<h4 id="d-m17-lines-it-will-not-cross"><span data-numbers="exempt">D-M17</span>. Lines it will not cross</h4>
+<ul>
+<li><strong>Picture:</strong> a flag 33–67 hours back; the checkpoint list from Start here.</li>
+<li><strong>Caption:</strong> A running node never rewrites history below its <strong>restoration pin</strong>, a point 33–67 hours
+back. A brand-new node relies on its checkpoints instead.</li>
+<li><strong>New terms:</strong> restoration pin.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F58, F59</span>.</li>
+</ul>
+<h3 id="the-attacker-part-1-against-the-election">The attacker, part 1: against the election</h3>
+<h4 id="d-m18-ill-grind-the-score"><span data-numbers="exempt">D-M18</span>. “I’ll grind the score”</h4>
+<ul>
+<li><strong>Picture:</strong> the attacker spinning a dial; the dial is welded shut.</li>
+<li><strong>Caption:</strong> Everything in the score (the key, the horizon root, the draw secret) was fixed before the
+beacon existed, and the horizon root allows one draw secret per slot. There is nothing to re-sign or
+reorder. <strong>Stopped by:</strong> the horizon root. <strong>Left over:</strong> nothing to retry; the one lever left is holding
+back a block, the next attack.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F15, F16</span>.</li>
+</ul>
+<h4 id="d-m19-ill-steer-the-beacon"><span data-numbers="exempt">D-M19</span>. “I’ll steer the beacon”</h4>
+<ul>
+<li><strong>Picture:</strong> the attacker holding back the last block of a period; two possible beacons branching.</li>
+<li><strong>Caption:</strong> Every block mixes its winner’s draw secret into a running value, the <strong>election seed</strong>, and
+each beacon is read from it. The one informed lever is holding back a block at the end of the epoch a
+beacon is read from. <strong>Stopped by:</strong> a seed only the winner’s key and draw secret can move. <strong>Left
+over:</strong> 0.3–0.6% more of the attacker’s own wins, averaged over all epochs, not compounding.</li>
+<li><strong>New terms:</strong> election seed.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F18, F21</span>.</li>
+</ul>
+<h4 id="d-m20-ill-move-coins-in-after-i-see-the-beacon"><span data-numbers="exempt">D-M20</span>. “I’ll move coins in after I see the beacon”</h4>
+<ul>
+<li><strong>Picture:</strong> coins arriving at an address just after the beacon appears; an hourglass that hasn’t run.</li>
+<li><strong>Caption:</strong> A stake output counts only if it was created before the <strong>stake cutoff</strong>, a full epoch
+before the beacon was read. <strong>Stopped by:</strong> the cutoff. <strong>Left over:</strong> closed.</li>
+<li><strong>New terms:</strong> stake cutoff.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F25</span>.</li>
+</ul>
+<h4 id="d-m21-ill-target-the-next-winner"><span data-numbers="exempt">D-M21</span>. “I’ll target the next winner”</h4>
+<ul>
+<li><strong>Picture:</strong> the attacker scanning a crowd of identical closed envelopes.</li>
+<li><strong>Caption:</strong> No list of upcoming winners exists to read; each score is unknown until its header is out.
+<strong>Stopped by:</strong> private draw secrets. <strong>Left over:</strong> none for live slots.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F20</span>.</li>
+</ul>
+<h4 id="d-m22-ill-make-a-million-keys"><span data-numbers="exempt">D-M22</span>. “I’ll make a million keys”</h4>
+<ul>
+<li><strong>Picture:</strong> a mountain of key cards with empty coin badges, each greyed out.</li>
+<li><strong>Caption:</strong> A key draws only with a stake output worth a stake unit, or in the launch phase a fresh
+ticket each round. <strong>Stopped by:</strong> the price of a draw. <strong>Left over:</strong> the attacker’s share of draws is
+its share of the coins (or of tickets), which is the security assumption itself.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F23, F27, F29</span>.</li>
+</ul>
+<h3 id="halfway-recap-the-election">Halfway recap: the election</h3>
+<ul>
+<li><strong>Recap card:</strong> the score cannot be retried; the beacon moves only by holding back a block, worth
+0.3–0.6%; coins moved in late do not count; nobody knows winners early; more draws cost more coins or
+more tickets. Next: attacks on the chain itself.</li>
+</ul>
+<h3 id="the-attacker-part-2-against-the-chain">The attacker, part 2: against the chain</h3>
+<h4 id="d-m23-ill-flood-the-network"><span data-numbers="exempt">D-M23</span>. “I’ll flood the network”</h4>
+<ul>
+<li><strong>Picture:</strong> junk headers bouncing off gates 1–2; a ban counter.</li>
+<li><strong>Caption:</strong> Junk is dropped by the cheap gates; checks are capped per sender; bodies are only pulled;
+plainly invalid headers count against the peer that sent them, and five in 18 hours get its address
+banned. <strong>Stopped by:</strong> cheapest-first checks. <strong>Left over:</strong> a few junk checks per address per day;
+winning power unaffected.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F40, F42, F66</span>.</li>
+</ul>
+<h4 id="d-m24-ill-hide-the-best-blocks"><span data-numbers="exempt">D-M24</span>. “I’ll hide the best blocks”</h4>
+<ul>
+<li><strong>Picture:</strong> the attacker holding the five best headers of a slot and never sending their bodies; every
+node builds the null block.</li>
+<li><strong>Caption:</strong> An attacker holding all five best headers of a slot can withhold their bodies and force a
+null block. With a share p of all draws that happens in about p⁵ of slots, and it gives up those slots’
+rewards. <strong>Stopped by:</strong> any real block outranking the null. <strong>Left over:</strong> lost slots, not a changed
+history.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F45, F64</span>.</li>
+</ul>
+<h4 id="d-m25-ill-show-a-node-a-fake-heavier-chain"><span data-numbers="exempt">D-M25</span>. “I’ll show a node a fake heavier chain”</h4>
+<ul>
+<li><strong>Picture:</strong> a fake chain with huge weight labels; the node checks which blocks had stake at the fork
+point and the labels shrink to zero.</li>
+<li><strong>Caption:</strong> Before switching, a node counts a block’s work only if its stake existed at the fork point.
+Mining never pauses while it checks. <strong>Stopped by:</strong> that stake check, the restoration pin and the
+checkpoints. <strong>Left over:</strong> the node spends some storage and checks before dropping it.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F55, F56</span>.</li>
+</ul>
+<h4 id="d-m26-ill-rewrite-old-history-with-old-keys"><span data-numbers="exempt">D-M26</span>. “I’ll rewrite old history with old keys”</h4>
+<ul>
+<li><strong>Picture:</strong> someone buying old keys that once held stake, signing an old branch.</li>
+<li><strong>Caption:</strong> This is nothing at stake: signing is free and nothing is taken away, so keys that once held
+stake can sign an old branch. Spek cannot stop the signing. <strong>Stopped by:</strong> restoration pins for running
+nodes, checkpoints for new ones. <strong>Left over:</strong> a permanent trust in checkpoints for nodes with no
+history.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F58, F59, F60</span>.</li>
+</ul>
+<h2 id="low-pass-the-exact-rules-by-character">Low pass: the exact rules, by character</h2>
+<h3 id="miner-node-operators">Miner (node operators)</h3>
+<h4 id="d-l1-the-key-file-and-the-horizon"><span data-numbers="exempt">D-L1</span>. The key file and the horizon</h4>
+<ul>
+<li><strong>Caption:</strong> A key file is 385 bytes: a SQIsign Level I key pair and a 32-byte draw secret root from the
+operating system’s random source, independent of the signing key, so breaking the signing key reveals
+no future draw secrets. Horizons are 1,024 <strong>segments</strong>, 3-day stretches of 8,640 slots. One key file means one draw per slot
+even with two funded horizons; several draws need several keys, each with a full stake unit.</li>
+<li><strong>New terms:</strong> segment / round.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F14, F17, F26</span>.</li>
+</ul>
+<h4 id="d-l2-mining-checklist-exactly"><span data-numbers="exempt">D-L2</span>. Mining checklist, exactly</h4>
+<ul>
+<li><strong>Caption:</strong> <code>chain_height + 1 == current_slot</code> or skip; eligibility checked with the validation rule;
+draw secret computed; block built and checked; header signed (25–40 ms); attempt saved to disk; header
+sent; body served only on request. A node without a <strong>verified clock</strong> from <strong>Roughtime</strong>, at least 3
+independent operators, does not sign.</li>
+<li><strong>New terms:</strong> verified clock / Roughtime.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F5, F10, F48</span>.</li>
+</ul>
+<h4 id="d-l3-stake-exposure"><span data-numbers="exempt">D-L3</span>. Stake exposure</h4>
+<ul>
+<li><strong>Caption:</strong> Every header shows its stake key, and the key lives on the mining machine. A winner’s reward
+pays the next unfunded horizon first, so the stake address keeps one stake unit per funded horizon.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F26</span>.</li>
+</ul>
+<h3 id="checker">Checker</h3>
+<h4 id="d-l4-header-gates-with-numbers"><span data-numbers="exempt">D-L4</span>. Header gates with numbers</h4>
+<ul>
+<li><strong>Caption:</strong> Stage 1: not banned, exactly 743 bytes, valid version. Stage 2: segment inside the named
+horizon, claimed score could enter the top five. Stage 3: fewer than 64 in verification, fewer than 16
+from this sender; refused headers are parked, not judged. Stage 4: SQIsign (2.7–5.0 ms) and the walk (at
+most 8,651 hashes). Stage 5: not cancelled for <strong>equivocation</strong> (two different signed headers for one
+slot), clock class, previous block known or within the <strong>fork window</strong> of 4 blocks. Stage 6: election
+seed follows the previous block’s, stake address holds a stake output that counts.</li>
+<li><strong>New terms:</strong> fork window, equivocation.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F40, F41, F47</span>.</li>
+</ul>
+<h4 id="d-l5-score-and-work"><span data-numbers="exempt">D-L5</span>. Score and work</h4>
+<ul>
+<li><strong>Caption:</strong> <code>score = middle_out(BLAKE3("spek/score/v2" ‖ B_e ‖ h ‖ pk ‖ r_h))</code>: <strong>BLAKE3</strong> is Spek’s
+hash, and <strong>middle-out</strong> is the distance from <code>M</code> = 2^255, the middle of the hash space.
+<code>work = 1 + 2^32·log2(2^255 / d)</code>, <code>d = 2^255 − score + 1</code>; null 0. Ties: highest score, lowest public
+key, lowest <strong>merkle root</strong> (one fingerprint of all the block’s transactions).</li>
+<li><strong>New terms:</strong> <code>M</code>, middle-out, BLAKE3, merkle root.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F8, F11, F49</span>.</li>
+</ul>
+<h4 id="d-l6-compact-pulls"><span data-numbers="exempt">D-L6</span>. Compact pulls</h4>
+<ul>
+<li><strong>Caption:</strong> Current-slot bodies come as a <strong>compact block</strong> first: short ids keyed by a nonce the
+serving node picks, rebuilt from the receiver’s <strong>mempool</strong> (transactions it has heard about but not yet
+seen in a block), ending at the header’s merkle root. Any failure falls back to the full block.</li>
+<li><strong>New terms:</strong> mempool, compact block.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F43</span>.</li>
+</ul>
+<h3 id="returner">Returner</h3>
+<h4 id="d-l7-depth-thresholds"><span data-numbers="exempt">D-L7</span>. Depth thresholds</h4>
+<ul>
+<li><strong>Caption:</strong> Fork window 4; compare once each side has 2 blocks above the fork; rollback at most 5.
+Catchup 2–5 behind; IBD at 6 or more. Download needs 8 peers (1 with a built-in bootstrap node), and
+nothing lowers that. Each candidate chain reads its own beacons; a header whose beacon cannot be read
+yet is held aside, never scored with a guess.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F51, F52, F53, F54, F57</span>.</li>
+</ul>
+<h4 id="d-l8-pins-and-partitions"><span data-numbers="exempt">D-L8</span>. Pins and partitions</h4>
+<ul>
+<li><strong>Caption:</strong> The restoration pin trails the tip by 33–67 h. A fork behind the pin is never resolved
+automatically. A partition longer than the pin lag splits the network until operators choose.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F58, F59, F61</span>.</li>
+</ul>
+<h3 id="attacker-skeptics">Attacker (skeptics)</h3>
+<h4 id="d-l9-why-a-second-draw-secret-means-a-blake3-collision"><span data-numbers="exempt">D-L9</span>. Why a second draw secret means a BLAKE3 collision</h4>
+<ul>
+<li><strong>Caption:</strong> For a fixed stake address and height, the verifier’s walk has a fixed shape: <code>o + 1</code> steps,
+a key-bound leaf, 10 tree levels, ending at the root inside the address. Two verifying secrets must
+diverge in a step, the leaf, a tree node or the root: each a BLAKE3 collision. Positions are pinned by
+the height and by <code>J0</code>, unlike X-VRF, which was broken on exactly this. A sketch, not a reviewed proof.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F15, F39</span>.</li>
+</ul>
+<h4 id="d-l10-thresholds"><span data-numbers="exempt">D-L10</span>. Thresholds</h4>
+<ul>
+<li><strong>Caption:</strong> Designed safe below 0.38 of the draws; confirmation guidance for one third (223 confirmations,
+1.9 h). Forcing nulls helps a private branch only above about 0.44 of the draws. Withholding a slot’s top five forces
+a null in about p⁵ of slots and forfeits their rewards.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F50, F62, F63, F64</span>.</li>
+</ul>
+<h4 id="d-l11-what-is-not-claimed"><span data-numbers="exempt">D-L11</span>. What is not claimed</h4>
+<ul>
+<li><strong>Caption:</strong> No fast finality. No safety above half the draws. Fee-only security, late-release and
+selfish strategies, and one operator fielding many draws are not yet analysed. SQIsign is not a NIST
+standard, and the code has been reviewed only by AI models, with no independent human audit before
+launch.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F39, F63, F65</span>.</li>
+</ul>
+<h2 id="what-this-didnt-cover">What this didn’t cover</h2>
+<ul>
+<li>How the time scales fit together, from 30 seconds to years:
+<a href="/how-it-works/explainers/time-scales/">Tour: by time scale</a>.</li>
+<li>One slot frame by frame, with the exact score and draw-secret rules:
+<a href="/how-it-works/explainers/one-slot/">Deep dive: one slot</a>.</li>
+<li>How tickets, the open launch and the handover to coins work:
+<a href="/how-it-works/explainers/launch-phase/">Deep dive: the launch phase</a>.</li>
+</ul>
+
+  </article>
+
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p><em>Designed by the founders, implemented, tested and reviewed entirely by Claude Code.</em></p>
+        <p>The code has been reviewed only by AI models (Claude). No independent human audit has taken place. Anthropic, the maker of Claude, is not a partner in this project. <a href="/disclosures/">Disclosures</a></p>
+        <nav aria-label="Social media">
+          <ul class="footer-social">
+            <li><a href="https://x.com/SpekCoin" rel="me noopener">X (@SpekCoin)</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

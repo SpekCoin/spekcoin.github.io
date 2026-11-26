@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; object-src 'none'; base-uri 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Explainer drafts: deep dive into the launch phase · Spek</title>
+    <meta name="description" content="How Spek starts when nobody holds coins: tickets for the first 45 days, the open launch that fills the genesis block, and the handover to coins.">
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/_astro/Base.Baff8jkI.css">
+<link rel="stylesheet" href="/_astro/Explainer.C70Hk4QA.css"></head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="wordmark" href="/" aria-label="Spek, home"><img class="wordmark-logo" src="/spek-logo.png" width="44" height="48" alt="">Spek</a>
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li>
+                <a href="/how-it-works/" aria-current="page">How it works</a>
+              </li><li>
+                <a href="/stewardship/">Stewardship</a>
+              </li><li>
+                <a href="/security/">Security</a>
+              </li><li>
+                <a href="/social/">Social</a>
+              </li>
+          </ul>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button" hidden>Theme</button>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      
+  <p class="breadcrumb"><a href="/how-it-works/">How it works</a> · <a href="/how-it-works/explainers/">Explainer drafts</a></p>
+  <aside class="callout callout-caveat explainer-draft" role="note">
+    <p class="callout-title">Draft for review</p>
+    <p>
+      These are storyboards for future animated explainers: each step lists the picture to draw, the caption to
+      show, the terms it introduces and the facts it cites. The white paper remains the description of the
+      protocol.
+    </p>
+  </aside>
+  <nav class="explainer-nav" aria-label="Explainer drafts">
+    <ul>
+      <li>
+          <a href="/how-it-works/explainers/">Overview</a>
+        </li><li>
+          <a href="/how-it-works/explainers/start-here/">Start here</a>
+        </li><li>
+          <a href="/how-it-works/explainers/time-scales/">Tour: by time scale</a>
+        </li><li>
+          <a href="/how-it-works/explainers/characters/">Tour: pick a character</a>
+        </li><li>
+          <a href="/how-it-works/explainers/one-slot/">Deep dive: one slot</a>
+        </li><li>
+          <a href="/how-it-works/explainers/launch-phase/" aria-current="page">Deep dive: the launch phase</a>
+        </li><li>
+          <a href="/how-it-works/explainers/terms/">Term ladder</a>
+        </li><li>
+          <a href="/how-it-works/explainers/facts/">Fact sheet</a>
+        </li>
+    </ul>
+  </nav>
+  <article class="document explainer">
+    <h1 id="deep-dive-the-launch-phase">Deep dive: the launch phase</h1>
+<p><strong>Spine:</strong> the chain’s first 45 days, told as a problem and its answer. The problem: Spek decides who may
+draw by coins held, but at the start nobody holds coins. The answer: for 45 days a draw is earned by a day
+of computer work instead, and the very first block is filled in public before the chain starts.</p>
+<p><strong>Audience promise:</strong> “How does a chain that runs on held coins start when nobody has any?”</p>
+<p><strong>Builds on:</strong> <a href="/how-it-works/explainers/start-here/">Start here</a>. Best read after one of the tours.</p>
+<h2 id="high-pass-the-problem-and-the-answer">High pass: the problem and the answer</h2>
+<h3 id="b-h1-how-a-slot-is-decided-recap"><span data-numbers="exempt">B-H1</span>. How a slot is decided (recap)</h3>
+<ul>
+<li><strong>Picture:</strong> miners with coin badges dropping one token each into the funnel; the furthest number from
+the middle glows.</li>
+<li><strong>Caption:</strong> Normally each address with 40 coins of stake gets one draw per slot, and the highest valid
+score wins. More draws, more slots, in direct proportion: any rule over independent draws gives the same
+odds.</li>
+<li><strong>New terms:</strong> none (recap of Start here).</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F7, F9, F23, F67</span>.</li>
+</ul>
+<h3 id="b-h2-the-problem-on-day-one"><span data-numbers="exempt">B-H2</span>. The problem on day one</h3>
+<ul>
+<li><strong>Picture:</strong> the same crowd, every coin badge empty; a question mark over the funnel.</li>
+<li><strong>Caption:</strong> On day one nobody holds coins. If a draw needed no coins, anyone could make a million free
+keys and take every slot. So for the first 45 days, the <strong>launch phase</strong>, a draw is priced differently.</li>
+<li><strong>New terms:</strong> launch phase.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F28</span>.</li>
+</ul>
+<h3 id="b-h3-a-day-of-work-buys-three-days-of-draws"><span data-numbers="exempt">B-H3</span>. A day of work buys three days of draws</h3>
+<ul>
+<li><strong>Picture:</strong> a desktop computer with a progress bar filling over one day; out pops a ticket stub good for
+a 3-day window on a calendar.</li>
+<li><strong>Caption:</strong> During the launch phase a key draws by holding a <strong>ticket</strong>: proof of about a day of
+ordinary computer work. A ticket lets one key draw for one 3-day round. It never buys a block, only the
+chance to draw, so Spek is not proof of work even now. A thousand keys need a thousand tickets, every
+round.</li>
+<li><strong>New terms:</strong> ticket.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F28, F29</span>.</li>
+</ul>
+<h3 id="b-h4-then-coins-take-over"><span data-numbers="exempt">B-H4</span>. Then coins take over</h3>
+<ul>
+<li><strong>Picture:</strong> a calendar strip of 15 three-day rounds; at the end, ticket stubs turn into coin stacks.</li>
+<li><strong>Caption:</strong> Winners earn coins as they go. When the 45 days end, tickets stop counting and draws come
+from held coins, as planned all along. A ticket holder has to set aside coins before then; the software
+warns a week ahead.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F36</span>.</li>
+</ul>
+<h3 id="b-h5-what-the-launch-does-not-promise"><span data-numbers="exempt">B-H5</span>. What the launch does not promise</h3>
+<ul>
+<li><strong>Picture:</strong> the 45-day calendar with warning tags.</li>
+<li><strong>Caption:</strong> The ticket cost assumes no special hardware beats an ordinary processor at this work: a
+design goal, not a measurement. Old keys can sign old branches at no cost (nothing at stake), bounded by
+pins and checkpoints that new nodes must trust. SQIsign is not a NIST standard, the code has been
+reviewed only by AI models, and the design is meant for an attacker below 0.38 of all draws.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F31, F39, F59, F60, F63</span>.</li>
+</ul>
+<p><strong>High-pass recap card:</strong> coins decide who draws, but day one has no coins; for 45 days a draw costs
+about a day of computer work per 3-day round; after that, held coins.</p>
+<h2 id="medium-pass-how-tickets-work-and-how-the-first-block-is-filled">Medium pass: how tickets work and how the first block is filled</h2>
+<h3 id="b-m1-a-ticket-must-be-written-down"><span data-numbers="exempt">B-M1</span>. A ticket must be written down</h3>
+<ul>
+<li><strong>Picture:</strong> a ticket stub being written into a block.</li>
+<li><strong>Caption:</strong> A ticket counts only once a small note of it, its <strong>ticket record</strong>, is written into a
+block. Miners include pending records, at most 16 per block, and a block with a bad record is not valid.</li>
+<li><strong>New terms:</strong> ticket record.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F30</span>.</li>
+</ul>
+<h3 id="b-m2-the-random-number-every-score-uses"><span data-numbers="exempt">B-M2</span>. The random number every score uses</h3>
+<ul>
+<li><strong>Picture:</strong> a timeline of 12-hour bands, a number appearing at the end of each band and used two bands
+later.</li>
+<li><strong>Caption:</strong> Every score is computed from a random number for each 12-hour period, the <strong>beacon</strong>; the
+period is an <strong>epoch</strong>. Nobody could know a beacon until the block it is read from existed.</li>
+<li><strong>New terms:</strong> beacon, epoch.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F19</span>.</li>
+</ul>
+<h3 id="b-m3-tickets-must-be-booked-before-the-beacon-exists"><span data-numbers="exempt">B-M3</span>. Tickets must be booked before the beacon exists</h3>
+<ul>
+<li><strong>Picture:</strong> a timeline: record lands → hourglass (a day or more) → the beacon appears → draws start.</li>
+<li><strong>Caption:</strong> A ticket record only counts for an epoch if it landed well before that epoch’s beacon
+existed. So nobody can make many keys, wait to see which would score well, and buy tickets only for
+those.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F30</span>.</li>
+</ul>
+<h3 id="b-m4-why-the-work-is-ordinary-computer-work"><span data-numbers="exempt">B-M4</span>. Why the work is “ordinary computer” work</h3>
+<ul>
+<li><strong>Picture:</strong> a desktop processor next to a rack labelled “hardware from other chains”, the rack greyed
+out.</li>
+<li><strong>Caption:</strong> Tickets use <strong>RandomX</strong>, a work function built for ordinary processors. Spek’s version has
+its own settings, designed so that hardware rented from other chains that use RandomX does not point at
+it: a design goal, not a measured guarantee (B-L6). A 2018-era 8-core desktop finds about three tickets
+per round.</li>
+<li><strong>New terms:</strong> RandomX.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F29, F31</span>.</li>
+</ul>
+<h3 id="b-m5-the-first-block"><span data-numbers="exempt">B-M5</span>. The first block</h3>
+<ul>
+<li><strong>Picture:</strong> a stage with five numbered steps in front of an empty first block.</li>
+<li><strong>Caption:</strong> The very first block, the <strong>genesis block</strong>, decides who can draw for the first 36 hours.
+It is filled in public, by the <strong>open launch</strong>, in five steps.</li>
+<li><strong>New terms:</strong> genesis block, open launch.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F35</span>.</li>
+</ul>
+<h3 id="b-m6-step-1-everyone-starts-together"><span data-numbers="exempt">B-M6</span>. Step 1: everyone starts together</h3>
+<ul>
+<li><strong>Picture:</strong> a Bitcoin block icon firing a starting pistol.</li>
+<li><strong>Caption:</strong> The search opens at a Bitcoin block announced in advance. Its hash is part of every launch
+ticket, so no launch ticket can exist before that block is mined. Nobody gets a head start.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F32</span>.</li>
+</ul>
+<h3 id="b-m7-steps-2-and-3-submit-list-seal"><span data-numbers="exempt">B-M7</span>. Steps 2 and 3: submit, list, seal</h3>
+<ul>
+<li><strong>Picture:</strong> tickets dropping into a public board where each is checked and listed; then a lid sealing the
+board, with witnesses photographing the seal.</li>
+<li><strong>Caption:</strong> Anyone searches and submits. Each submission is checked on arrival and every valid one is
+listed publicly, so anyone can recheck the list. After the deadline the organiser publishes the sealed
+list and a fingerprint of it, and independent witnesses record that fingerprint before a named later
+Bitcoin block is mined.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F33, F68</span>.</li>
+</ul>
+<h3 id="b-m8-steps-4-and-5-pick-and-derive"><span data-numbers="exempt">B-M8</span>. Steps 4 and 5: pick and derive</h3>
+<ul>
+<li><strong>Picture:</strong> the listed tickets sorted, lowest first, filling up to 1,970 places; then the later Bitcoin
+block’s hash mixing into the genesis block.</li>
+<li><strong>Caption:</strong> Genesis takes up to 1,970 records, one per key, lowest ticket hash first. That means the
+open launch rewards search time: searching longer finds lower hashes. The final random input comes from
+that later Bitcoin block, mined after the list was sealed, so nobody, the organiser included, could
+choose the first beacons. Anyone can rebuild the genesis block from public inputs and check it.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F22, F34</span>.</li>
+</ul>
+<h3 id="b-m9-rounds-1-to-15"><span data-numbers="exempt">B-M9</span>. Rounds 1 to 15</h3>
+<ul>
+<li><strong>Picture:</strong> the 15-round calendar; each round’s tickets keyed by a block from the round before.</li>
+<li><strong>Caption:</strong> After genesis the launch phase runs in 3-day <strong>rounds</strong> of 8,640 slots (the same stretch is
+called a segment elsewhere). Each round’s ticket search is keyed to a block from the round before, so
+tickets cannot be stockpiled more than a round ahead. A record must land about a day before the round
+starts to count for its first epoch (the exact rule is in B-L3), so of the three days between the key
+block and the round, about 48 hours are left for searching (about 12 hours for round 1, keyed from the
+middle of round 0). A record that lands later still counts for the
+round’s later epochs.</li>
+<li><strong>New terms:</strong> segment / round.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F30</span>.</li>
+</ul>
+<h3 id="b-m10-handover-a-secret-for-every-slot"><span data-numbers="exempt">B-M10</span>. Handover: a secret for every slot</h3>
+<ul>
+<li><strong>Picture:</strong> a ribbon of sealed envelopes, one per slot, ending in one wax seal stamped with a
+fingerprint.</li>
+<li><strong>Caption:</strong> From the first draw on, each key also holds a secret number for every slot, its <strong>draw
+secret</strong>, shown only in that slot’s header. About 8.4 years of them, a <strong>horizon</strong>, are fixed at once by
+one fingerprint, the <strong>horizon root</strong>, so a key has exactly one draw per slot.</li>
+<li><strong>New terms:</strong> draw secret, horizon / horizon root.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F12, F14, F15</span>.</li>
+</ul>
+<h3 id="b-m11-handover-coins-come-in-pieces"><span data-numbers="exempt">B-M11</span>. Handover: coins come in pieces</h3>
+<ul>
+<li><strong>Picture:</strong> an address holding three separate coin stacks, each tagged with the payment that made it.</li>
+<li><strong>Caption:</strong> After the launch phase a draw comes from coins. Coins at an address arrive as separate
+pieces, one per payment received; each piece is an <strong>output</strong>, spent whole.</li>
+<li><strong>New terms:</strong> output.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F70</span>.</li>
+</ul>
+<h3 id="b-m12-handover-the-stake-address"><span data-numbers="exempt">B-M12</span>. Handover: the stake address</h3>
+<ul>
+<li><strong>Picture:</strong> at day 45, a ticket stub swapped for an address holding one coin stack labelled 40.</li>
+<li><strong>Caption:</strong> From then on a key draws from its <strong>stake address</strong>, built from the key and its horizon
+root, which must hold one output, the <strong>stake output</strong>, worth at least a <strong>stake unit</strong> (40 coins while
+the block reward is 50).</li>
+<li><strong>New terms:</strong> stake address / stake output / stake unit.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F23</span>.</li>
+</ul>
+<h3 id="b-m13-handover-funded-in-time"><span data-numbers="exempt">B-M13</span>. Handover: funded in time</h3>
+<ul>
+<li><strong>Picture:</strong> the stake output landing before a cutoff line, ahead of the first epoch after day 45.</li>
+<li><strong>Caption:</strong> Coins must be at the address before the <strong>stake cutoff</strong>, a day or so before they count, so
+ticket holders fund their address before the first epoch after the launch phase. The software warns 7
+days ahead.</li>
+<li><strong>New terms:</strong> stake cutoff.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F25, F36</span>.</li>
+</ul>
+<h3 id="b-m14-what-is-disclosed-up-front"><span data-numbers="exempt">B-M14</span>. What is disclosed up front</h3>
+<ul>
+<li><strong>Picture:</strong> a pie with a thin labelled slice for the genesis allocation and a long vesting timeline.</li>
+<li><strong>Caption:</strong> Besides the tickets, genesis holds a disclosed allocation: founders 5%, vesting over five
+years, and a stewardship fund 1.67%, vesting over twenty. Vesting is enforced by the protocol itself, so
+a stolen key cannot move a share early. The total supply is capped at 450 million coins.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F37</span>.</li>
+</ul>
+<h2 id="low-pass-the-exact-launch-rules">Low pass: the exact launch rules</h2>
+<h3 id="b-l1-the-ticket-condition"><span data-numbers="exempt">B-L1</span>. The ticket condition</h3>
+<ul>
+<li><strong>Picture:</strong> the formula on a card.</li>
+<li><strong>Caption:</strong> A ticket is a nonce with
+<code>RandomX_K("SPEK-TICKET-V2" ‖ round ‖ round_hash ‖ A ‖ nonce) &lt; 2^228</code>, where <code>A</code> is the <strong>stake
+program</strong>, the 32-byte value the miner’s stake address is made of, and <code>K</code> is the genesis hash. On
+average that is 2^28 (about 268 million) evaluations.</li>
+<li><strong>New terms:</strong> stake program.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F29</span>.</li>
+</ul>
+<h3 id="b-l2-round-hashes"><span data-numbers="exempt">B-L2</span>. Round hashes</h3>
+<ul>
+<li><strong>Picture:</strong> a strip of rounds with arrows from each keying block to its round.</li>
+<li><strong>Caption:</strong> Each round’s search is keyed by its <strong>round hash</strong>: <code>round_hash_0</code> = genesis hash;
+<code>round_hash_1</code> = the block at height <code>W/2</code>, halfway through round 0 (<code>W</code> = 8,640 slots); <code>round_hash_r</code> = the block at
+<code>(r−1)·8,640</code> for r ≥ 2. Keying round 1 from the middle of round 0 means a pre-launch search can buy at
+most one round of tickets, not two.</li>
+<li><strong>New terms:</strong> round hash.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F30</span>.</li>
+</ul>
+<h3 id="b-l3-the-record"><span data-numbers="exempt">B-L3</span>. The record</h3>
+<ul>
+<li><strong>Picture:</strong> a 48-byte strip: <code>"SKTR"</code> ‖ round ‖ <code>A</code> ‖ nonce.</li>
+<li><strong>Caption:</strong> The record is a zero-value <code>OP_RETURN</code> output in a launch-phase coinbase (the transaction in
+which a block’s miner claims its reward): at most 16 per block, one per <code>(A, round)</code> on the chain, each
+for the current or next round. It counts for an epoch only if it landed below that epoch’s stake cutoff.
+After the launch phase a coinbase may carry none.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F30, F71</span>.</li>
+</ul>
+<h3 id="b-l4-the-launch-nonce"><span data-numbers="exempt">B-L4</span>. The launch nonce</h3>
+<ul>
+<li><strong>Picture:</strong> three inputs (launch key, seal digest, Bitcoin anchor hash) into one hash into the genesis
+block.</li>
+<li><strong>Caption:</strong> Genesis builds deterministically from the sealed list. The launch nonce mixes the launch key
+(from the opening Bitcoin block and the network name), the seal digest and the hash of a Bitcoin block
+six blocks past the Bitcoin tip at seal time. Epochs 0 and 1 draw their beacon from the genesis block,
+so the first beacons depend on a value nobody knew while any input could still change.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F22, F34, F68</span>.</li>
+</ul>
+<h3 id="b-l5-what-the-organiser-or-a-bitcoin-miner-could-still-do"><span data-numbers="exempt">B-L5</span>. What the organiser, or a Bitcoin miner, could still do</h3>
+<ul>
+<li><strong>Picture:</strong> one listed ticket missing from the sealed list, a magnifying glass over the public listing;
+beside it a Bitcoin miner holding one block back while the next miner’s block takes its place.</li>
+<li><strong>Caption:</strong> The organiser could leave a listed entry out of the sealed list. The public listing and the
+witnessed seal digest expose that. It cannot add entries after the seal or choose the beacons. A Bitcoin
+miner who finds the anchor block could hold it back. That only delays the anchor until another miner
+finds a block at that height, which the 6 hours between the deadline and the genesis time absorb, and it
+gives up a whole Bitcoin block reward just to swap one unpredictable value for another.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F33, F34, F68, F69</span>.</li>
+</ul>
+<h3 id="b-l6-attacker-cost-during-the-launch-phase"><span data-numbers="exempt">B-L6</span>. Attacker cost during the launch phase</h3>
+<ul>
+<li><strong>Picture:</strong> a bar of honest tickets H and an attacker bar of H·q/(1−q), repeated 15 times.</li>
+<li><strong>Caption:</strong> With H honest tickets in a round, holding a share q of the draws takes H·q/(1−q) tickets,
+about H desktop-days for half, paid again every round. This is an estimate in desktop-days: it assumes
+no hardware beats an ordinary processor at Spek’s RandomX, a design goal rather than a measurement, and
+it does not bound an attacker who rents far more computing than the honest network.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F29, F31</span>.</li>
+</ul>
+<h3 id="b-l7-a-known-gap-downloads-during-the-launch-phase"><span data-numbers="exempt">B-L7</span>. A known gap: downloads during the launch phase</h3>
+<ul>
+<li><strong>Picture:</strong> a stack of launch-phase headers passing a gate that checks signatures but not RandomX work.</li>
+<li><strong>Caption:</strong> Ticket records live in block bodies, so the header stage of a download cannot check RandomX
+work. A fake launch-phase header chain costs no more to build than a fake later one. It is still
+bounded. Nodes follow the chain with the most <strong>work</strong>, a number computed from each block’s score, but
+work counts only for blocks whose stake existed at the fork point. A running node never switches
+branches, a <strong>reorganisation</strong>, below its own <strong>restoration pin</strong>, a point 33–67 hours back; a new node
+relies on its checkpoints; and full checking stops a fake chain before any rollback.</li>
+<li><strong>New terms:</strong> work / chain weight, reorganisation, restoration pin.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F56, F58, F59</span>.</li>
+</ul>
+<h3 id="b-l8-what-carries-forward"><span data-numbers="exempt">B-L8</span>. What carries forward</h3>
+<ul>
+<li><strong>Picture:</strong> the coin distribution at day 45 flowing unchanged into the election after it.</li>
+<li><strong>Caption:</strong> After the launch phase draws are bought with coins, so whatever coin distribution exists at
+day 45 carries forward and changes only as coins change hands. The election inherits the coin
+distribution at the end of the launch phase, not the ticket count.</li>
+<li><strong>New terms:</strong> none.</li>
+<li><strong>Facts:</strong> <span data-numbers="exempt">F27, F36</span>.</li>
+</ul>
+<h2 id="what-this-didnt-cover">What this didn’t cover</h2>
+<ul>
+<li>What happens inside each 30-second slot once a key can draw:
+<a href="/how-it-works/explainers/one-slot/">Deep dive: one slot</a>.</li>
+<li>Forks, confirmations, catchup and download:
+<a href="/how-it-works/explainers/time-scales/">Tour: by time scale</a>.</li>
+<li>The full list of attacks and what is left over:
+<a href="/how-it-works/explainers/characters/">Tour: pick a character</a>, the attacker.</li>
+</ul>
+
+  </article>
+
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p><em>Designed by the founders, implemented, tested and reviewed entirely by Claude Code.</em></p>
+        <p>The code has been reviewed only by AI models (Claude). No independent human audit has taken place. Anthropic, the maker of Claude, is not a partner in this project. <a href="/disclosures/">Disclosures</a></p>
+        <nav aria-label="Social media">
+          <ul class="footer-social">
+            <li><a href="https://x.com/SpekCoin" rel="me noopener">X (@SpekCoin)</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+    <script src="/site.js" defer></script>
+  </body>
+</html>
